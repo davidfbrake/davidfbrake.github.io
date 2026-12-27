@@ -17,3 +17,8 @@
 .hiring-start li::marker{color:var(--gold)}
 .hiring-start a{font-weight:600}
 @media(max-width:720px){.hiring-teams{grid-template-columns:1fr;gap:21px;padding:23px 20px;margin-top:23px}.hiring-start{border-left:0;border-top:1px solid var(--line);padding:19px 0 0}}
+
+/* Professional-journey portrait: the slate and navy tones complement the existing palette. */
+.journey-portrait{width:min(100%,280px);margin:0 auto 27px}
+.journey-portrait img{display:block;width:100%;height:auto;aspect-ratio:1/1}
+@media(max-width:720px){.journey-portrait{width:min(100%,240px);margin:0 auto 23px}}
