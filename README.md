@@ -1,2 +1,18 @@
-# davidfbrake.github.io
+# David F. Brake — AI Evaluation Portfolio
+
 Professional portfolio for David F. Brake: human-centered AI evaluation, research integrity, accessibility, and public writing.
+
+**Website:** https://davidfbrake.github.io/
+
+## Website source
+
+- `index.html`: portfolio content and navigation
+- `style.css`: responsive maroon-and-gold design
+- `assets/`: established portfolio emblem and decorative filigree
+- `.nojekyll`: publishes the static files without a Jekyll transformation
+
+## Maintenance
+
+The public website presents selected public work and links to the authoritative GitHub and Substack records. It is not an automatic synchronization of those repositories. Review updates for accuracy, accessibility, working links, research maturity and source limitations before committing approved changes to `main`. Do not import private working notes, unapproved editorial history or third-party material without applicable permissions. Preserve correction records and distinguish original contributions from third-party sources.
+
+[Research and evidence library](https://github.com/davidfbrake/open-research-library-public) · [Evaluation portfolio](https://github.com/davidfbrake/ai-response-quality-evaluation) · [Editorial transparency](https://github.com/davidfbrake/substack-editorial-branch-)
