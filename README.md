@@ -7,6 +7,8 @@ Professional portfolio for David F. Brake: human-centered AI evaluation, researc
 ## Website source
 
 - `index.html`: portfolio content and navigation
+- `research.html`: cited sources, related materials and full-text research index
+- `learning-resources.html`: supplementary learning videos with publisher attribution and accessibility notes
 - `style.css`: responsive maroon-and-gold design
 - `assets/`: established portfolio emblem and decorative filigree
 - `.nojekyll`: publishes the static files without a Jekyll transformation
