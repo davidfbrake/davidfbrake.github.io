@@ -136,3 +136,10 @@ html{scroll-behavior:auto}
   :root[data-text-size="100"] .site-header .header-inner nav{width:100%;max-width:900px;justify-self:center;justify-content:space-evenly;gap:4px 10px;flex-wrap:wrap}
   :root[data-text-size="100"] .site-header .header-contact{white-space:nowrap;justify-self:end}
 }
+
+/* Treat Connect as the final navigation action so it shares the row at enlarged text sizes. */
+.site-header .header-inner nav .header-contact{display:inline-flex;flex:0 0 auto;max-width:100%;white-space:normal}
+@media(min-width:1260px){
+  :root[data-text-size="100"] .site-header .header-inner{grid-template-columns:max-content max-content minmax(0,1fr)}
+  :root[data-text-size="100"] .site-header .header-inner nav{max-width:none;justify-content:space-between}
+}
