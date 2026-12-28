@@ -105,3 +105,9 @@ Invite at least one qualified accessibility reviewer who was not involved in bui
 ## Maintenance
 
 Retain previous findings and record the date, affected element, test environment, remediation, verification outcome and status. Re-run checks after material layout, content or palette changes. Do not publish a full conformance claim without adequate evidence. Accessibility feedback can be submitted through [the portfolio's accessibility statement](https://davidfbrake.github.io/#accessibility).
+
+## Masthead layout regression check — December 28, 2026
+
+**Change:** Expanded only the desktop masthead to use the available viewport, placing the portrait and identity 24 CSS pixels from the left edge at desktop widths. At standard text size and widths of at least 1260 CSS pixels the grid aligns the controls, navigation and contact link in one row when space permits; at smaller widths or increased reading sizes wrapping remains enabled. Reading-column width, DOM/tab sequence, targets, palette, focus styling and text-size functionality were preserved. Stylesheet `masthead-4`; HTML commit `2311bdec82ae1bd0cf5e285b3aded3053cb39675`.
+
+**Live Chrome evidence:** At viewport widths of 1536 and 1280 CSS pixels in light mode (and 1536 in dark mode), the masthead was 86 CSS pixels high with a single 44-pixel navigation row and no horizontal document overflow. At 1200, 768 and 320 CSS pixels the navigation/controls reflowed with no horizontal document overflow. Tested 200% reading size at widths of 1536 and 320 CSS pixels, also without horizontal document overflow. The appearance toggle was operated with keyboard shortcuts and the text-size setting restored to 100%. These are targeted layout regression checks, not a new complete conformance assessment.
