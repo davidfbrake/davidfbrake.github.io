@@ -21,14 +21,56 @@ On December 28, 2026, the deployed earlier two-theme homepage was checked in Chr
 
 | ID | Finding or opportunity | Remediation | WCAG 2.2 reference | Status |
 |---|---|---|---|---|
-| A11Y-001 | Light secondary text passed AA but had limited margin above 4.5:1. | Darken secondary text while preserving the cream, burgundy and gold palette; retain dark-mode colors. | 1.4.3 AA; 1.4.6 AAA | Implemented; post-change verification pending |
-| A11Y-002 | No adjustable text-size control. | Add labeled native select with 100%, 125%, 150%, 200% settings; use relative type and maintain browser zoom. Preference storage is optional. | 1.4.4, 1.4.10, 4.1.2 | Implemented; post-change verification pending |
-| A11Y-003 | Some header/footer link hit areas were small; verify focus and skip behavior. | Enlarge navigation links, keep visible focus and make the main landmark a skip-link focus target. | 2.1.1, 2.4.1, 2.4.7, 2.4.11, 2.5.8 | Implemented; post-change verification pending |
-| A11Y-004 | Repeated publication link labels are less clear out of context. | Add accessible names that retain the visible wording and identify the related publication; keep existing headings, landmarks, meaningful portrait alternative text and decorative empty alternatives. | 1.1.1, 1.3.1, 2.4.4, 2.5.3, 4.1.2 | Implemented; post-change verification pending |
-| A11Y-005 | Navigation, panels and controls may overflow at increased text sizes. | Wrap controls, navigation and button labels; use flexible grids and single-column presentation for larger reading sizes; allow words to wrap. | 1.4.4, 1.4.10, 1.4.12 | Implemented; post-change verification pending |
-| A11Y-006 | Visitors need a transparent accessibility policy and feedback channel. | Add a public statement with reading options, evaluation status, remediation log and LinkedIn accessibility-feedback route; retain unresolved findings. | Transparency and continuous improvement (not proof of WCAG conformance) | Implemented; post-change verification pending |
+| A11Y-001 | Light secondary text passed AA but had limited margin above 4.5:1. | Darken secondary text while preserving the cream, burgundy and gold palette; retain dark-mode colors. | 1.4.3 AA; 1.4.6 AAA | Verified: measured normal-state text in both themes exceeds 7:1; wider interaction-state testing remains open |
+| A11Y-002 | No adjustable text-size control. | Add labeled native select with 100%, 125%, 150%, 200% settings; use relative type and maintain browser zoom. Preference storage is optional. | 1.4.4, 1.4.10, 4.1.2 | Verified: 4 settings, keyboard operation, 200% root font size and saved preference |
+| A11Y-003 | Some header/footer link hit areas were small; verify focus and skip behavior. | Enlarge navigation links, keep visible focus and make the main landmark a skip-link focus target. | 2.1.1, 2.4.1, 2.4.7, 2.4.11, 2.5.8 | Verified in desktop Chrome: 62 focus stops including skip link; smooth-scroll defect corrected and retested |
+| A11Y-004 | Repeated publication link labels are less clear out of context. | Add accessible names that retain the visible wording and identify the related publication; keep existing headings, landmarks, meaningful portrait alternative text and decorative empty alternatives. | 1.1.1, 1.3.1, 2.4.4, 2.5.3, 4.1.2 | Verified source and browser accessibility tree; actual screen-reader speech remains open |
+| A11Y-005 | Navigation, panels and controls may overflow at increased text sizes. | Wrap controls, navigation and button labels; use flexible grids and single-column presentation for larger reading sizes; allow words to wrap. | 1.4.4, 1.4.10, 1.4.12 | Verified responsive width and reading-size cases in Chrome; actual browser zoom/text spacing remain open |
+| A11Y-006 | Visitors need a transparent accessibility policy and feedback channel. | Add a public statement with reading options, evaluation status, remediation log and LinkedIn accessibility-feedback route; retain unresolved findings. | Transparency and continuous improvement (not proof of WCAG conformance) | Verified live statement and in-page navigation; independent feedback not yet received |
 | A11Y-007 | Cognitive accessibility needs review beyond contrast and markup. | Preserve the hiring-team starting points, clear navigation, section headings and explicit On/Off state. Clarify repeated publication link names; avoid adding unnecessary content or controls. | 3.1.1, 3.2.3, 3.2.4; [W3C cognitive accessibility guidance](https://www.w3.org/TR/coga-usable/) | Initial editorial review; independent usability review pending |
+| A11Y-009 | Five focus targets were temporarily off-screen during desktop keyboard traversal with smooth scrolling. | Disable animated scrolling by default. | 2.4.7, 2.4.11; motion-related usability | Verified: all five previously delayed targets immediately came into view on retest |
+| A11Y-010 | Major portfolio sections lacked explicit landmark names. | Associate their existing headings with regions and name the credentials complementary landmark. | 1.3.1, 2.4.6 | Verified in browser accessibility tree; actual screen-reader use pending |
 | A11Y-008 | Full assistive-technology, cross-browser and user testing required. | Arrange independent review; test NVDA/Chrome or Firefox, VoiceOver/Safari, TalkBack/Android, actual browser zoom, text-spacing overrides and forced colors. Record barriers and re-test fixes. | All applicable A/AA criteria | Open |
+
+## Post-remediation verification — December 28, 2026
+
+**Release:** homepage and stylesheet version `accessibility-3`; HTML commit `c0bc8221a436b9909e9fe402d6573c12e305a871`. Live Chrome browser inspection plus source and JavaScript logic checks. Desktop viewport 1536 CSS pixels (1521-pixel client width with scrollbar); temporary test viewports 320, 375 and 768 CSS pixels. Testing used normal-state computed CSS colors and gradient endpoint colors, not pixel screenshots or every possible interaction state.
+
+| Check | Evidence / observed result | Outcome |
+|---|---|---|
+| Light-mode normal-state text contrast | 176 measured samples; minimum 7.15:1, improved from 4.95:1; 0 measured AA failures | All measured samples meet the AAA text-contrast threshold |
+| Dark-mode normal-state text contrast | 176 measured samples; minimum 8.18:1; 0 measured AA failures | All measured samples meet the AAA text-contrast threshold |
+| Reading controls | Theme toggled with Space and Enter; native Text size select operated with ArrowDown/ArrowUp; 16px root at 100%, 20px at 125%, 24px at 150%, 32px at 200%. 125% persisted after reload. Logic checks included unavailable storage and invalid saved values. | Pass in tested browser/source logic; settings restored to 100%, light |
+| Responsive layout | 20 width/theme/size configurations: both themes at 320 CSS px and all four settings; both themes at 375, 768 and desktop at 100% and 200%. No horizontal document overflow or element bounding boxes extending outside the client width in these checks. | Pass for measured reflow conditions; not a substitute for actual browser zoom, manual clipping/text-spacing or physical-device testing |
+| Navigation target size | Measured header/footer navigation links at least 44 CSS px high at tested widths; reading controls at least 46 CSS px high at normal text size. | Selected controls exceed the WCAG 2.2 AA minimum target dimension; other links still require criterion-specific review |
+| Keyboard navigation | Skip link moved focus to main. At desktop in light mode, 61 subsequent Tab stops traversed in sequence with solid focus outlines; no positive tabindex. Reverse Tab checked from footer. Five initially off-screen focus targets investigated; smooth scroll disabled, all five passed immediate-visibility retest. | Observed desktop sequence reachable; no trap observed in tested route; additional browsers, mobile and more focus-obscuration checks remain open |
+| Accessibility-tree inspection | Browser exposed banner, main, footer, named navigation and eight named regions including the hiring, work, library, publication, integrity, About and accessibility sections; complementary landmarks named. Native theme button and labeled Text size combobox exposed. One H1 and no skipped heading levels in source; English language and descriptive title; all five image assets loaded, all have alt attributes, portrait described and redundant/decorative images have empty alt; zero invalid aria-labelledby references and zero missing in-page fragment targets. | Verified semantic structure, not screen-reader speech |
+| Cognitive accessibility review | Keyboard navigation to hiring starting points (7 links), research library (5 links), and accessibility statement (3 links) reached correct headings and visible sections. Contextual accessible source-link labels, explicit appearance state, labeled reading-size control and feedback route. | Initial walkthrough complete; comprehension and usability testing with people with disabilities remains open |
+| Public documentation | Live Accessibility statement links to this register and provides a LinkedIn accessibility-feedback route. | Published |
+
+### Focus correction retest
+
+The initial traversal identified five links whose focus indicators existed but briefly fell outside the viewport while smooth scrolling proceeded: Read case study 001, Publication archive, Connect on LinkedIn, the WCAG guidelines link and this evaluation log link. After setting the default document scroll behavior to auto, the same Tab transitions placed all five targets on-screen immediately in the retest. This is a documented usability correction, not an all-context focus-obscuration conformance claim.
+
+### A/AA criterion triage (initial scope review, not a conformance determination)
+
+The following checklist groups the WCAG 2.2 A/AA criteria by evidence and applicability. “Evidence” means the listed tests support evaluation, not that the entire criterion has been independently certified. Features outside this homepage's scope should be revisited if the site changes.
+
+| Criteria | Current evidence and remaining work |
+|---|---|
+| 1.1.1 Non-text content; 1.3.1 Info and relationships; 1.3.2 Meaningful sequence; 1.3.3 Sensory characteristics | Source and accessibility-tree evidence: headings, landmarks, links, native controls and alt attributes; independent screen-reader and meaningful-order review pending. |
+| 1.2.1–1.2.5 Time-based media | No embedded audio/video/live media on this homepage. External publication audio and linked material require separate evaluation. |
+| 1.3.4 Orientation; 1.3.5 Identify input purpose | Responsive portrait-width evidence, no orientation lock in source; real-device orientation pending. No field collecting user personal information on the homepage; text-size select is a reading preference. |
+| 1.4.1 Use of color; 1.4.2 Audio control; 1.4.3 Contrast minimum; 1.4.5 Images of text | On/off labels supplement color; most links explicitly styled/underlined or structurally distinguishable, native control labels; no auto-playing audio or text-dependent graphics on homepage. Measured text contrast verified; complete color-only cue and image-text review pending. |
+| 1.4.4 Resize text; 1.4.10 Reflow; 1.4.11 Non-text contrast; 1.4.12 Text spacing; 1.4.13 Content on hover or focus | Reading-size and viewport checks complete in Chrome; focus and primary reading-control contrast sampled. Actual zoom, text-spacing override, forced-color and exhaustive interaction-state/non-text checks pending. No custom hover-only popover observed in source. |
+| 2.1.1 Keyboard; 2.1.2 No keyboard trap; 2.1.4 Character key shortcuts | Native links, button and select; desktop Tab sequence and control activation evidence. No custom single-character shortcuts in source; repeat in other environments and with assistive technologies. |
+| 2.2.1 Timing adjustable; 2.2.2 Pause, stop, hide; 2.3.1 Three flashes or below threshold | No time limit, moving content, automatic updates or flashing effects observed on this homepage; smooth scrolling removed. Revisit if media or animation is added. |
+| 2.4.1 Bypass blocks; 2.4.2 Page titled; 2.4.3 Focus order; 2.4.4 Link purpose; 2.4.5 Multiple ways; 2.4.6 Headings/labels; 2.4.7 Focus visible; 2.4.11 Focus not obscured minimum | Skip focus, title, desktop keyboard order, accessible link labels, named landmarks and outline evidence; five delayed focus targets fixed. Site is a single homepage with in-page navigation (multi-page requirement not relevant to current scope). Check additional viewports and assistive technologies. |
+| 2.5.1 Pointer gestures; 2.5.2 Pointer cancellation; 2.5.3 Label in name; 2.5.4 Motion actuation; 2.5.7 Dragging movements; 2.5.8 Target size minimum | Native controls; no custom path gestures, motion or dragging. Accessible names retain visible label text; selected target measurements above 44px. Complete touch, pointer cancellation and all applicable target-spacing checks pending. |
+| 3.1.1 Language of page; 3.1.2 Language of parts | English page language declared; names and abbreviations reviewed at source level. Further human review of pronunciation/language changes pending. |
+| 3.2.1 On focus; 3.2.2 On input; 3.2.3 Consistent navigation; 3.2.4 Consistent identification; 3.2.6 Consistent help | Native focus and intended reading-preference changes do not navigate unexpectedly in tested routes. One-page scope; navigation and feedback labels reviewed, consistent help across additional pages to be reviewed if added. |
+| 3.3.1 Error identification; 3.3.2 Labels or instructions; 3.3.3 Error suggestion; 3.3.4 Error prevention (legal, financial, data); 3.3.7 Redundant entry; 3.3.8 Accessible authentication minimum | Labeled theme and text-size controls, constrained options, saved preference. No form submission, login, legal/financial transaction, or multi-step data entry on homepage. Revisit if functionality expands. |
+| 4.1.2 Name, role, value; 4.1.3 Status messages | Native name/role/selected option; `aria-pressed` state synchronized with visible On/Off, and persistence tested. No separate dynamic status-message workflow observed; actual screen-reader announcements pending. |
 
 ## Verification protocol
 
@@ -44,7 +86,7 @@ On December 28, 2026, the deployed earlier two-theme homepage was checked in Chr
 
 - Independent screen-reader testing across NVDA, VoiceOver and TalkBack.
 - Real browser zoom and OS forced-color/high-contrast tests, additional browsers and real mobile devices.
-- Manual checking of every applicable WCAG 2.2 A and AA criterion, including text spacing, interaction-state contrast and focus obscuration.
+- Independent criterion-by-criterion conformance review beyond the initial A/AA triage above, including text spacing, complete interaction-state/non-text contrast and focus obscuration tests.
 - Cognitive accessibility usability testing with people with disabilities; no claim of validated comprehension.
 - Accessibility of externally hosted material and downloadable documents outside this homepage review.
 
@@ -55,6 +97,10 @@ On December 28, 2026, the deployed earlier two-theme homepage was checked in Chr
 - [W3C Understanding Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
 - [W3C Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/)
 - [W3C Evaluating Web Accessibility](https://www.w3.org/WAI/test-evaluate/)
+
+## Independent reviewer recruitment
+
+Invite at least one qualified accessibility reviewer who was not involved in building the site, and where feasible volunteers with visual, motor and cognitive disabilities who consent to usability testing. Share the statement, this log and the task-based protocol. Ask reviewers to use their normal assistive technology, record their environment, findings, severity and reproducible steps, and distinguish observed evidence from suggestions. Do not ask for private medical information. Preserve dissenting and unresolved results; prioritize barriers by impact and retest each correction. No reviewer has been recruited or independently completed these checks yet.
 
 ## Maintenance
 
