@@ -124,3 +124,15 @@ main:focus-visible{outline:3px solid #1c7790;outline-offset:-3px}
 
 /* Keep keyboard focus immediately visible rather than animating scroll movement. */
 html{scroll-behavior:auto}
+
+/* Give the masthead its own generous desktop width, independent of the reading column. */
+@media(min-width:1101px){
+  .site-header .header-inner{width:calc(100% - 48px);max-width:none}
+}
+/* One aligned desktop row at standard text size; larger type retains the wrapping layout. */
+@media(min-width:1260px){
+  :root[data-text-size="100"] .site-header .header-inner{display:grid;grid-template-columns:max-content max-content minmax(0,1fr) max-content;align-items:center;gap:12px 16px}
+  :root[data-text-size="100"] .site-header .reading-controls{flex-wrap:nowrap;margin-left:0}
+  :root[data-text-size="100"] .site-header .header-inner nav{width:100%;max-width:900px;justify-self:center;justify-content:space-evenly;gap:4px 10px;flex-wrap:wrap}
+  :root[data-text-size="100"] .site-header .header-contact{white-space:nowrap;justify-self:end}
+}
