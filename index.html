@@ -22,6 +22,48 @@
 <meta name="twitter:image:alt" content="David F. Brake, AI Evaluation Portfolio. Human-centered AI, accessibility, research integrity. A laptop, glasses, pen and research papers on a desk.">
 <title>David F. Brake — AI Evaluation Portfolio</title>
 <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
+<script>
+/* Honor the device preference unless the visitor explicitly chooses a theme. */
+(function () {
+  var key = 'dfb-portfolio-theme';
+  var root = document.documentElement;
+  var media = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var preference = null;
+  try {
+    var saved = window.localStorage.getItem(key);
+    if (saved === 'light' || saved === 'dark') preference = saved;
+  } catch (error) { /* Theme switching still works without storage. */ }
+  function systemTheme() { return media && media.matches ? 'dark' : 'light'; }
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#2b1721' : '#39101f');
+    var button = document.getElementById('theme-toggle');
+    if (button) {
+      var isDark = theme === 'dark';
+      button.setAttribute('aria-pressed', String(isDark));
+      button.querySelector('.theme-state').textContent = isDark ? 'On' : 'Off';
+    }
+  }
+  applyTheme(preference || systemTheme());
+  document.addEventListener('DOMContentLoaded', function () {
+    var button = document.getElementById('theme-toggle');
+    if (!button) return;
+    applyTheme(preference || systemTheme());
+    button.addEventListener('click', function () {
+      preference = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(preference);
+      try { window.localStorage.setItem(key, preference); } catch (error) { /* Keep preference for this page. */ }
+    });
+    button.hidden = false;
+    if (media) {
+      var followSystem = function () { if (!preference) applyTheme(systemTheme()); };
+      if (typeof media.addEventListener === 'function') media.addEventListener('change', followSystem);
+      else if (typeof media.addListener === 'function') media.addListener(followSystem);
+    }
+  });
+}());
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,6 +71,7 @@
 <header class="site-header">
   <div class="shell header-inner">
     <a class="identity" href="#top" aria-label="David F. Brake, homepage"><img class="masthead-portrait" src="assets/david-f-brake-portrait.webp" alt="" width="60" height="60"><span><strong>David F. Brake</strong><small>AI Evaluation Portfolio</small></span></a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" hidden><span>Dark mode</span><span class="theme-state" aria-hidden="true">Off</span></button>
     <nav aria-label="Main navigation"><a href="#hiring-teams">For hiring teams</a><a href="#work">Selected work</a><a href="#research">Research library</a><a href="#writing">Publications</a><a href="#integrity">Integrity</a><a href="#about">About</a></nav>
     <a class="header-contact" href="https://www.linkedin.com/in/brakede/">Connect</a>
   </div>
