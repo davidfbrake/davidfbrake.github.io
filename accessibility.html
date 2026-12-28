@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#39101f">
+<meta name="description" content="Accessibility goals, reading preferences, testing status and ways to report accessibility barriers on David F. Brake’s portfolio.">
+<title>Accessibility statement — David F. Brake</title>
+<link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
+<script>
+/* Honor the device preference unless the visitor explicitly chooses a theme. */
+(function () {
+  var key = 'dfb-portfolio-theme';
+  var root = document.documentElement;
+  var media = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var preference = null;
+  try {
+    var saved = window.localStorage.getItem(key);
+    if (saved === 'light' || saved === 'dark') preference = saved;
+  } catch (error) { /* Theme switching still works without storage. */ }
+  function systemTheme() { return media && media.matches ? 'dark' : 'light'; }
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#2b1721' : '#39101f');
+    var button = document.getElementById('theme-toggle');
+    if (button) {
+      var isDark = theme === 'dark';
+      button.setAttribute('aria-pressed', String(isDark));
+      button.querySelector('.theme-state').textContent = isDark ? 'On' : 'Off';
+    }
+  }
+  applyTheme(preference || systemTheme());
+  document.addEventListener('DOMContentLoaded', function () {
+    var button = document.getElementById('theme-toggle');
+    if (!button) return;
+    applyTheme(preference || systemTheme());
+    button.addEventListener('click', function () {
+      preference = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(preference);
+      try { window.localStorage.setItem(key, preference); } catch (error) { /* Keep preference for this page. */ }
+    });
+    button.hidden = false;
+    if (media) {
+      var followSystem = function () { if (!preference) applyTheme(systemTheme()); };
+      if (typeof media.addEventListener === 'function') media.addEventListener('change', followSystem);
+      else if (typeof media.addListener === 'function') media.addListener(followSystem);
+    }
+  });
+}());
+</script>
+<script>
+/* Optional reading-size preferences never disable the browser's own zoom. */
+(function () {
+  var key = 'dfb-portfolio-text-size';
+  var root = document.documentElement;
+  var allowed = ['100', '125', '150', '200'];
+  var size = '100';
+  try {
+    var saved = window.localStorage.getItem(key);
+    if (allowed.indexOf(saved) !== -1) size = saved;
+  } catch (error) { /* Still allow changes for this visit. */ }
+  root.setAttribute('data-text-size', size);
+  document.addEventListener('DOMContentLoaded', function () {
+    var select = document.getElementById('text-size');
+    var control = document.getElementById('text-size-control');
+    if (!select || !control) return;
+    select.value = size;
+    control.hidden = false;
+    select.addEventListener('change', function () {
+      if (allowed.indexOf(select.value) === -1) return;
+      size = select.value;
+      root.setAttribute('data-text-size', size);
+      try { window.localStorage.setItem(key, size); } catch (error) { /* Keep the current selection. */ }
+    });
+  });
+}());
+</script>
+<link rel="stylesheet" href="style.css?v=portfolio-structure-7">
+<link rel="canonical" href="https://davidbrake.me/accessibility.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="identity" href="index.html#top" aria-label="David F. Brake, homepage"><img class="masthead-portrait" src="assets/david-f-brake-portrait.webp" alt="" width="60" height="60"><span><strong>David F. Brake</strong><small>AI Evaluation Portfolio</small></span></a>
+    <div class="reading-controls" role="group" aria-label="Reading preferences">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" hidden><span>Dark mode</span><span class="theme-state" aria-hidden="true">Off</span></button>
+      <div class="text-size-control" id="text-size-control" hidden>
+        <label for="text-size">Text size</label>
+        <select id="text-size" name="text-size">
+          <option value="100">100%</option>
+          <option value="125">125%</option>
+          <option value="150">150%</option>
+          <option value="200">200%</option>
+        </select>
+      </div>
+    </div>
+    <nav aria-label="Main navigation"><a href="index.html">Portfolio home</a><a href="index.html#work">Selected work</a><a href="research.html">Research library</a><a href="publications.html">Publications</a><a href="integrity.html">Integrity</a><a href="about.html">About</a><a class="header-contact" href="https://www.linkedin.com/in/brakede/" aria-label="Connect on LinkedIn">Connect</a></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero" id="top"><div class="shell subpage-hero"><h1>Accessibility statement</h1><p>Accessibility goals, reading options, testing status and ways to report a barrier.</p><div class="actions"><a class="button primary" href="index.html">Return to portfolio home</a></div></div></section>
+  <section class="accessibility-statement" id="accessibility" aria-labelledby="accessibility-title">
+    <div class="shell accessibility-inner">
+      <h2 id="accessibility-title">Access, testing and feedback</h2>
+      <p>I aim to make this portfolio accessible to people with a range of disabilities, including visual, motor and cognitive disabilities. The target is <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2 Level AA</a>, with stronger contrast and usability improvements where practical.</p>
+      <p><strong>Reading options:</strong> Use the Dark mode switch or Text size menu at the top of the page. These settings remember your preferences when browser storage is available. Browser zoom remains available.</p>
+      <p><strong>Evaluation status:</strong> Accessibility improvements and testing are ongoing. The <a href="https://github.com/davidfbrake/davidfbrake.github.io/blob/main/docs/accessibility/ACCESSIBILITY_EVALUATION_LOG.md">Accessibility Evaluation and Remediation Log</a> records methods, findings, fixes and outstanding checks. A comprehensive independent review with assistive technologies and people with disabilities is still outstanding; full WCAG conformance has not been established.</p>
+      <p><strong>Feedback:</strong> If you encounter a barrier, please <a href="https://www.linkedin.com/in/brakede/">contact me on LinkedIn about accessibility</a>. Where possible, identify the page, the barrier and your browser or assistive technology. Please avoid sharing private or sensitive information. Feedback will help guide future improvements.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="shell footer-inner"><img class="filigree" src="assets/filigree.svg" alt=""><div class="footer-row"><div><strong>David F. Brake</strong><p>AI evaluation · Accessibility · Responsible AI</p></div><nav aria-label="More resources"><a href="index.html">Portfolio home</a><a href="research.html">Research library</a><a href="https://github.com/davidfbrake">GitHub</a><a href="https://geekde.substack.com/">Substack</a><a href="accessibility.html">Accessibility</a></nav></div><p class="footer-note">This portfolio organizes publicly available work and links to original records. Evidence before agreement.</p></div></footer>
+</body>
+</html>

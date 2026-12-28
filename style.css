@@ -143,3 +143,18 @@ html{scroll-behavior:auto}
   :root[data-text-size="100"] .site-header .header-inner{grid-template-columns:max-content max-content minmax(0,1fr)}
   :root[data-text-size="100"] .site-header .header-inner nav{max-width:none;justify-content:space-between}
 }
+
+/* Recruiter-first homepage and dedicated long-form pages. */
+.methodology-preview{margin:24px 0 0;border-top:3px solid var(--gold)}
+.methodology-preview .actions{margin-top:6px}
+.explore-resources{border-top:1px solid var(--line)}
+.explore-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.explore-grid .case{border-top:3px solid var(--gold);min-width:0}
+.explore-grid h3 a{color:inherit}
+.explore-grid .text-link{margin-top:auto;min-height:44px;display:inline-flex;align-items:center}
+.subpage-hero{padding-block:clamp(32px,5vw,64px)}
+.subpage-hero h1{font-size:clamp(2.35rem,5vw,4.1rem);max-width:25ch;margin-bottom:18px}
+.subpage-hero p{max-width:72ch}
+.subpage-reading{max-width:1040px}
+@media(max-width:720px){.explore-grid{grid-template-columns:minmax(0,1fr)}}
+:root[data-text-size="150"] .explore-grid,:root[data-text-size="200"] .explore-grid{grid-template-columns:minmax(0,1fr)}

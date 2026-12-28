@@ -6,7 +6,12 @@ Professional portfolio for David F. Brake: human-centered AI evaluation, researc
 
 ## Website source
 
-- `index.html`: portfolio content and navigation
+- `index.html`: recruiter-first portfolio overview, completed evaluations, credentials and links to deeper material
+- `methodology.html`: CAFÉ and CAFÉ BREW draft framework and documentation
+- `publications.html`: selected Substack publications and article sources
+- `about.html`: full professional journey, background and credentials
+- `integrity.html`: public research commitment, corrections and editorial policies
+- `accessibility.html`: accessibility statement, testing status and feedback
 - `research.html`: cited sources, related materials and full-text research index
 - `learning-resources.html`: supplementary learning videos with publisher attribution and accessibility notes
 - `style.css`: responsive maroon-and-gold design

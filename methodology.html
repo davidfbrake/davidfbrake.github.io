@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#39101f">
+<meta name="description" content="Explore David F. Brake’s draft Contextual Appropriateness Framework of Evaluation and its BREW procedure.">
+<title>CAFÉ &amp; CAFÉ BREW — David F. Brake</title>
+<link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
+<script>
+/* Honor the device preference unless the visitor explicitly chooses a theme. */
+(function () {
+  var key = 'dfb-portfolio-theme';
+  var root = document.documentElement;
+  var media = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var preference = null;
+  try {
+    var saved = window.localStorage.getItem(key);
+    if (saved === 'light' || saved === 'dark') preference = saved;
+  } catch (error) { /* Theme switching still works without storage. */ }
+  function systemTheme() { return media && media.matches ? 'dark' : 'light'; }
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#2b1721' : '#39101f');
+    var button = document.getElementById('theme-toggle');
+    if (button) {
+      var isDark = theme === 'dark';
+      button.setAttribute('aria-pressed', String(isDark));
+      button.querySelector('.theme-state').textContent = isDark ? 'On' : 'Off';
+    }
+  }
+  applyTheme(preference || systemTheme());
+  document.addEventListener('DOMContentLoaded', function () {
+    var button = document.getElementById('theme-toggle');
+    if (!button) return;
+    applyTheme(preference || systemTheme());
+    button.addEventListener('click', function () {
+      preference = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(preference);
+      try { window.localStorage.setItem(key, preference); } catch (error) { /* Keep preference for this page. */ }
+    });
+    button.hidden = false;
+    if (media) {
+      var followSystem = function () { if (!preference) applyTheme(systemTheme()); };
+      if (typeof media.addEventListener === 'function') media.addEventListener('change', followSystem);
+      else if (typeof media.addListener === 'function') media.addListener(followSystem);
+    }
+  });
+}());
+</script>
+<script>
+/* Optional reading-size preferences never disable the browser's own zoom. */
+(function () {
+  var key = 'dfb-portfolio-text-size';
+  var root = document.documentElement;
+  var allowed = ['100', '125', '150', '200'];
+  var size = '100';
+  try {
+    var saved = window.localStorage.getItem(key);
+    if (allowed.indexOf(saved) !== -1) size = saved;
+  } catch (error) { /* Still allow changes for this visit. */ }
+  root.setAttribute('data-text-size', size);
+  document.addEventListener('DOMContentLoaded', function () {
+    var select = document.getElementById('text-size');
+    var control = document.getElementById('text-size-control');
+    if (!select || !control) return;
+    select.value = size;
+    control.hidden = false;
+    select.addEventListener('change', function () {
+      if (allowed.indexOf(select.value) === -1) return;
+      size = select.value;
+      root.setAttribute('data-text-size', size);
+      try { window.localStorage.setItem(key, size); } catch (error) { /* Keep the current selection. */ }
+    });
+  });
+}());
+</script>
+<link rel="stylesheet" href="style.css?v=portfolio-structure-7">
+<link rel="canonical" href="https://davidbrake.me/methodology.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="identity" href="index.html#top" aria-label="David F. Brake, homepage"><img class="masthead-portrait" src="assets/david-f-brake-portrait.webp" alt="" width="60" height="60"><span><strong>David F. Brake</strong><small>AI Evaluation Portfolio</small></span></a>
+    <div class="reading-controls" role="group" aria-label="Reading preferences">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" hidden><span>Dark mode</span><span class="theme-state" aria-hidden="true">Off</span></button>
+      <div class="text-size-control" id="text-size-control" hidden>
+        <label for="text-size">Text size</label>
+        <select id="text-size" name="text-size">
+          <option value="100">100%</option>
+          <option value="125">125%</option>
+          <option value="150">150%</option>
+          <option value="200">200%</option>
+        </select>
+      </div>
+    </div>
+    <nav aria-label="Main navigation"><a href="index.html">Portfolio home</a><a href="index.html#work">Selected work</a><a href="research.html">Research library</a><a href="publications.html">Publications</a><a href="integrity.html">Integrity</a><a href="about.html">About</a><a class="header-contact" href="https://www.linkedin.com/in/brakede/" aria-label="Connect on LinkedIn">Connect</a></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero" id="top"><div class="shell subpage-hero"><h1>CAFÉ &amp; CAFÉ BREW</h1><p>A proposed human-centered methodology for evaluating AI response quality in context. Validation remains pending.</p><div class="actions"><a class="button primary" href="index.html#work">Return to selected work</a></div></div></section>
+  <section class="section shell subpage-reading" id="methodology" aria-labelledby="methodology-title">
+    <h2 id="methodology-title">Contextual Appropriateness Framework of Evaluation</h2>
+    <article class="feature">
+      <div class="feature-copy"><span class="status">Proposed methodology · Pre-validation</span><h3>Draft framework and procedure</h3><p>A human-centered methodology examining AI response quality in context. The draft framework and BREW procedure define six domains, 18 criteria, scoring anchors and test documentation.</p><p class="note">Validation remains pending. The white paper is conceptual and not a peer-reviewed empirical study.</p><div class="actions"><a class="button maroon" href="https://github.com/davidfbrake/ai-response-quality-evaluation/blob/main/docs/research/cafe.md">Explore the methodology</a><a class="text-link" href="https://github.com/davidfbrake/ai-response-quality-evaluation/blob/main/docs/research/white-paper/README.md">Read the white paper</a></div></div>
+      <div class="feature-aside"><div class="feature-label">Methodological documentation</div><dl><div><dt>6</dt><dd>Evaluation domains</dd></div><div><dt>18</dt><dd>Draft criteria</dd></div></dl><div class="feature-rule"></div><p>Framework development, operational scoring and transparent limitations.</p><a href="https://github.com/davidfbrake/ai-response-quality-evaluation/blob/main/docs/research/cafe/CAFE_Operational_Evaluation_Rubric_v0.1.md">View operational rubric</a><a href="https://github.com/davidfbrake/ai-response-quality-evaluation/blob/main/docs/research/cafe/brew-v0.1.md">View BREW procedure</a></div>
+    </article>
+
+    <p class="small-note">Explore the work, the underlying evidence and the limitations. This is a growing collection of independent projects, not a claim of institutional endorsement or validation.</p>
+    <div class="actions"><a class="text-link" href="index.html#work">See completed evaluations</a><a class="text-link" href="https://github.com/davidfbrake/ai-response-quality-evaluation/blob/main/evaluation-rubric.md">Original case study scoring rubric</a></div>
+  </section>
+</main>
+<footer><div class="shell footer-inner"><img class="filigree" src="assets/filigree.svg" alt=""><div class="footer-row"><div><strong>David F. Brake</strong><p>AI evaluation · Accessibility · Responsible AI</p></div><nav aria-label="More resources"><a href="index.html">Portfolio home</a><a href="research.html">Research library</a><a href="https://github.com/davidfbrake">GitHub</a><a href="https://geekde.substack.com/">Substack</a><a href="accessibility.html">Accessibility</a></nav></div><p class="footer-note">This portfolio organizes publicly available work and links to original records. Evidence before agreement.</p></div></footer>
+</body>
+</html>
