@@ -117,3 +117,9 @@ Retain previous findings and record the date, affected element, test environment
 Moved Connect into the main navigation as the final link, with accessible name “Connect on LinkedIn,” preserving its position in the keyboard traversal order. The previous separate flex item forced a third masthead row at 200% text size. Stylesheet `masthead-5`; HTML commit `0c502dfa0b10409e03f891a320de90195e04c44c`.
 
 Live Chrome checks: at 200% text size, Connect shares the navigation row with About and all five other section links at 1536 and 1280 CSS-pixel viewport widths (light mode), and 1536 in dark mode. At 320 CSS pixels and 200% text size, About and Connect wrap together on the last navigation row without horizontal overflow. At 1536 and 100% text size, all masthead controls and links remain on a single row. No horizontal document overflow was observed in these tested configurations; the original 200% light-mode preference was restored. This is a targeted layout regression test, not a full conformance audit.
+
+## Warmer cream palette refinement — December 28, 2026
+
+The light background was further warmed to #F2E2BE, paper panels to #F7EBD0, and inset sections to #E9D8B5. Secondary text was darkened to #493F42 to maintain strong contrast; the dark-mode colors were preserved. Stylesheet `warm-cream-6`; HTML commit `88dfef7b0d47eb810f69490dc9680980fe9bfc7b`.
+
+Live Chrome normal-state contrast retest at 100% text size: 176 rendered text samples per theme; no measured AA failures; minimum 7.21:1 light mode (previously 7.15:1) and 8.18:1 dark mode. Both measured minima exceed the AAA normal-text contrast threshold. This is a targeted palette regression test, not a comprehensive conformance assessment. Original light-mode preference restored.
