@@ -121,3 +121,6 @@ main:focus-visible{outline:3px solid #1c7790;outline-offset:-3px}
 :root[data-text-size="150"] .footer-row,:root[data-text-size="200"] .footer-row{flex-direction:column;align-items:flex-start}
 @media(max-width:420px){.shell{width:calc(100% - 28px)}.feature-copy,.feature-aside,.hiring-teams,.case,.article-copy{padding:18px}.hero-principle{display:flex;flex-direction:column;text-align:center;align-items:center}.hero-principle img{margin-bottom:10px}}
 @media(forced-colors:active){.text-size-control select{border-color:ButtonText}.text-size-control select:focus-visible,main:focus-visible{outline-color:Highlight!important}}
+
+/* Keep keyboard focus immediately visible rather than animating scroll movement. */
+html{scroll-behavior:auto}
