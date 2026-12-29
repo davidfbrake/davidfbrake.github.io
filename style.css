@@ -138,10 +138,13 @@ html{scroll-behavior:auto}
 }
 
 /* Treat Accessibility as the final navigation action so it shares the row when space permits. */
-.site-header .header-inner nav .header-accessibility{display:inline-flex;flex:0 0 auto;max-width:100%;white-space:normal;padding-inline:clamp(8px,1vw,18px)}
+.site-header .header-inner nav .header-accessibility{display:inline-flex;flex:0 0 auto;max-width:100%;white-space:normal;padding-inline:clamp(8px,1vw,18px);color:#39101f;background:#e3c78f linear-gradient(180deg,#f0d6a0,#d3ad68);border-color:#f0d6a0;box-shadow:inset 0 1px 0 #fff1cc,inset 0 -1px 0 #b38a46,0 2px 0 #211018}
+.site-header .header-inner nav .header-accessibility:hover{background:#e4c68c linear-gradient(180deg,#f4deb1,#e2c68d);text-decoration:underline}
+.site-header .header-inner nav .header-accessibility:active{background:#d3ad68 linear-gradient(180deg,#d3ad68,#ebcc90);box-shadow:inset 0 1px 2px #b38a46}
+.site-header .header-inner nav .header-accessibility:focus-visible{outline:3px solid #fff;outline-offset:5px}
+@media(forced-colors:active){.site-header .header-inner nav .header-accessibility,.site-header .header-inner nav .header-accessibility:hover,.site-header .header-inner nav .header-accessibility:active{background:Canvas;color:LinkText;border-color:LinkText;box-shadow:none}.site-header .header-inner nav .header-accessibility:focus-visible{outline-color:Highlight!important}}
 .site-header .header-inner nav .header-accessibility[aria-current="page"]{text-decoration:underline;text-underline-offset:.22em}
 :root[data-text-size="150"] .site-header .header-inner nav,:root[data-text-size="200"] .site-header .header-inner nav{column-gap:10px}
-@media(forced-colors:active){.header-accessibility{border-color:LinkText}}
 @media(min-width:1260px){
   :root[data-text-size="100"] .site-header .header-inner{grid-template-columns:max-content max-content minmax(0,1fr)}
   :root[data-text-size="100"] .site-header .header-inner nav{max-width:none;justify-content:space-between}
