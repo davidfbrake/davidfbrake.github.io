@@ -104,7 +104,7 @@ Invite at least one qualified accessibility reviewer who was not involved in bui
 
 ## Maintenance
 
-Retain previous findings and record the date, affected element, test environment, remediation, verification outcome and status. Re-run checks after material layout, content or palette changes. Do not publish a full conformance claim without adequate evidence. Accessibility feedback can be submitted through [the portfolio's accessibility statement](https://davidfbrake.github.io/#accessibility).
+Retain previous findings and record the date, affected element, test environment, remediation, verification outcome and status. Re-run checks after material layout, content or palette changes. Do not publish a full conformance claim without adequate evidence. Accessibility feedback can be submitted through [the portfolio's accessibility statement](https://davidbrake.me/accessibility.html).
 
 ## Masthead layout regression check — December 28, 2026
 
@@ -123,3 +123,9 @@ Live Chrome checks: at 200% text size, Connect shares the navigation row with Ab
 The light background was further warmed to #F2E2BE, paper panels to #F7EBD0, and inset sections to #E9D8B5. Secondary text was darkened to #493F42 to maintain strong contrast; the dark-mode colors were preserved. Stylesheet `warm-cream-6`; HTML commit `88dfef7b0d47eb810f69490dc9680980fe9bfc7b`.
 
 Live Chrome normal-state contrast retest at 100% text size: 176 rendered text samples per theme; no measured AA failures; minimum 7.21:1 light mode (previously 7.15:1) and 8.18:1 dark mode. Both measured minima exceed the AAA normal-text contrast threshold. This is a targeted palette regression test, not a comprehensive conformance assessment. Original light-mode preference restored.
+
+## Accessibility statement and direct feedback update — December 29, 2026
+
+Expanded the [dedicated accessibility statement](https://davidbrake.me/accessibility.html) with plain-language guidance for dark mode, reading sizes, browser zoom, keyboard navigation, the skip link and the limits of preference storage and JavaScript. Added a direct email feedback route with a descriptive subject, retained LinkedIn as an alternative, and invited reports of barriers or alternate-format needs without requesting private medical information. Explicitly retained the known limitations and the existing independent-audit status. HTML commit `170c57ba45294ce95ab126881ea73ace69c4b9bf`.
+
+**Targeted verification:** Source readback matched the committed HTML; unique IDs, in-page references and heading hierarchy checked; existing reading-control scripts unchanged. The deployed page was reviewed in desktop Chrome at 100% light mode: all new section headings and the direct email link were exposed in the accessibility tree, the link had the intended mailto destination and subject, and the 1,348 CSS-pixel client and document widths matched (no horizontal document overflow in this configuration). Email delivery was not tested, and these checks do not establish full WCAG conformance. All outstanding independent and assistive-technology checks remain open.
