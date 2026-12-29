@@ -2,7 +2,9 @@
 
 Professional portfolio for David F. Brake: human-centered AI evaluation, research integrity, accessibility, and public writing.
 
-**Website:** https://davidfbrake.github.io/
+**Website:** [DavidBrake.me](https://davidbrake.me/)
+
+**Start here:** [AI-assisted development and accessibility case study](https://davidbrake.me/development.html) · [Professional résumé (PDF)](https://davidbrake.me/assets/David_F_Brake_AI_Quality_Resume.pdf)
 
 ## Website source
 
