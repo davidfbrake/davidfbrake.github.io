@@ -190,7 +190,9 @@ html{scroll-behavior:auto}
 @media(max-width:720px){.compact-about,.resource-list{grid-template-columns:minmax(0,1fr)}.compact-about{padding-block:32px}}
 :root[data-text-size="150"] .compact-about,:root[data-text-size="200"] .compact-about,:root[data-text-size="150"] .resource-list,:root[data-text-size="200"] .resource-list{grid-template-columns:minmax(0,1fr)}
 
-/* Prominent card access without adding another masthead button. */
-.hero .hero-card-link{display:inline-flex;align-items:center;min-height:44px;max-width:100%;margin-top:8px;color:var(--light-gold);overflow-wrap:anywhere;text-decoration:underline}
-.hero .hero-card-link:hover{text-decoration-thickness:2px}
-@media(forced-colors:active){.hero .hero-card-link{color:LinkText}}
+/* Gold card button balances the primary and secondary hero actions. */
+.hero .card-button{color:#39101f;background:#e3c78f linear-gradient(180deg,#f0d6a0,#d3ad68);border-color:#f0d6a0;box-shadow:inset 0 1px 0 #fff1cc,inset 0 -1px 0 #b38a46,0 2px 0 #211018;overflow-wrap:anywhere}
+.hero .card-button:hover{background:#e4c68c linear-gradient(180deg,#f4deb1,#e2c68d);text-decoration:underline}
+.hero .card-button:active{background:#d3ad68 linear-gradient(180deg,#d3ad68,#ebcc90);box-shadow:inset 0 1px 2px #b38a46}
+.hero .card-button:focus-visible{outline:3px solid #fff;outline-offset:5px}
+@media(forced-colors:active){.hero .card-button,.hero .card-button:hover,.hero .card-button:active{background:Canvas;color:LinkText;border-color:LinkText;box-shadow:none}.hero .card-button:focus-visible{outline-color:Highlight}}
