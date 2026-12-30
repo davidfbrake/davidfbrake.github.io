@@ -189,3 +189,8 @@ html{scroll-behavior:auto}
 .resource-list span{display:block;color:var(--muted);font-size:.92rem;line-height:1.45}
 @media(max-width:720px){.compact-about,.resource-list{grid-template-columns:minmax(0,1fr)}.compact-about{padding-block:32px}}
 :root[data-text-size="150"] .compact-about,:root[data-text-size="200"] .compact-about,:root[data-text-size="150"] .resource-list,:root[data-text-size="200"] .resource-list{grid-template-columns:minmax(0,1fr)}
+
+/* Prominent card access without adding another masthead button. */
+.hero .hero-card-link{display:inline-flex;align-items:center;min-height:44px;max-width:100%;margin-top:8px;color:var(--light-gold);overflow-wrap:anywhere;text-decoration:underline}
+.hero .hero-card-link:hover{text-decoration-thickness:2px}
+@media(forced-colors:active){.hero .hero-card-link{color:LinkText}}
