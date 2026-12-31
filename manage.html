@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#641e36"><title>Website management | David F. Brake</title><link rel="stylesheet" href="/style.css"><script>
+/* Honor the device preference unless the visitor explicitly chooses a theme. */
+(function () {
+  var key = 'dfb-portfolio-theme';
+  var root = document.documentElement;
+  var media = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var preference = null;
+  try {
+    var saved = window.localStorage.getItem(key);
+    if (saved === 'light' || saved === 'dark') preference = saved;
+  } catch (error) { /* Theme switching still works without storage. */ }
+  function systemTheme() { return media && media.matches ? 'dark' : 'light'; }
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#2b1721' : '#39101f');
+    var button = document.getElementById('theme-toggle');
+    if (button) {
+      var isDark = theme === 'dark';
+      button.setAttribute('aria-pressed', String(isDark));
+      button.querySelector('.theme-state').textContent = isDark ? 'On' : 'Off';
+    }
+  }
+  applyTheme(preference || systemTheme());
+  document.addEventListener('DOMContentLoaded', function () {
+    var button = document.getElementById('theme-toggle');
+    if (!button) return;
+    applyTheme(preference || systemTheme());
+    button.addEventListener('click', function () {
+      preference = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(preference);
+      try { window.localStorage.setItem(key, preference); } catch (error) { /* Keep preference for this page. */ }
+    });
+    button.hidden = false;
+    if (media) {
+      var followSystem = function () { if (!preference) applyTheme(systemTheme()); };
+      if (typeof media.addEventListener === 'function') media.addEventListener('change', followSystem);
+      else if (typeof media.addListener === 'function') media.addListener(followSystem);
+    }
+  });
+}());
+</script><script defer src="/assets/manage.js"></script><style>main{max-width:48rem;margin:2rem auto;padding:1rem}textarea,select{font:inherit;width:100%;box-sizing:border-box;color:inherit;background:transparent;border:1px solid currentColor;padding:.65rem}button{font:inherit;padding:.6rem;margin:.3rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid currentColor;outline-offset:3px}li{margin:.65rem 0}</style></head><body><a class="skip" href="#main">Skip to main content</a><main id="main" tabindex="-1" class="shell"><p><a href="/app.html">App preferences</a> · <a href="/">Portfolio</a></p><h1>Website management</h1><p>This is a public launchpad, not a private authenticated dashboard. Editing and publishing require your authorized GitHub account. No credentials are collected here.</p><h2>Prepare a change</h2><p>Draft proposed wording here, preview it as plain text, then open the relevant GitHub editor. Drafts are not saved or transmitted by this page. Do not enter confidential information.</p><label for="page">Page to update</label><select id="page"><option value="index.html">Homepage</option><option value="about.html">Professional journey</option><option value="research.html">Research library</option><option value="methodology.html">CAFÉ methodology</option><option value="publications.html">Publications</option><option value="accessibility.html">Accessibility</option><option value="card/index.html">Digital business card</option><option value="development.html">Development case study</option><option value="integrity.html">Research integrity</option><option value="learning-resources.html">Learning resources</option></select><p><label for="draft">Proposed wording</label><textarea id="draft" rows="8"></textarea></p><button type="button" id="preview">Preview wording</button> <button type="button" id="copy">Copy wording</button><p id="status" role="status"></p><section aria-labelledby="preview-title"><h2 id="preview-title">Text preview</h2><pre id="output"></pre></section><p><a id="editor" href="https://github.com/davidfbrake/davidfbrake.github.io/edit/main/index.html">Open selected page in GitHub editor</a></p><h2>Review and publish</h2><ol><li>Sign in to GitHub and open the selected file.</li><li>Apply your wording to the appropriate HTML section. Review the diff and choose a new branch rather than committing directly to main.</li><li>Open a pull request, review the proposed changes, then merge only when approved.</li><li>Check the Pages deployment before verifying the live website.</li></ol><ul><li><a href="https://github.com/davidfbrake/davidfbrake.github.io/pulls">Review pull requests</a></li><li><a href="https://github.com/davidfbrake/davidfbrake.github.io/actions">Deployment status</a></li><li><a href="https://github.com/davidfbrake/davidfbrake.github.io/commits/main/">Change history</a></li><li><a href="https://github.com/davidfbrake/davidfbrake.github.io/issues/new">Propose a change in GitHub (public issue)</a></li></ul><p>Full visual editing and private in-app authentication are not implemented. GitHub is responsible for access control.</p></main></body></html>
