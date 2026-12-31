@@ -31,3 +31,8 @@ html .dfb-consent .dfb-consent-actions button[data-choice]:focus-visible{outline
 footer > .dfb-privacy-link{max-width:100%;white-space:normal}
 @media(max-width:480px){.dfb-consent-actions{flex-direction:column}.dfb-consent .dfb-consent-actions button{flex:0 1 auto;width:100%}}
 @media(forced-colors:active){.dfb-consent .dfb-consent-actions button[data-choice]:focus-visible{outline-color:Highlight}}
+
+/* On-demand footer disclosure, never a modal or automatic banner. */
+html .dfb-consent[hidden]{display:none!important}
+footer > .dfb-consent{margin:.75rem auto 1rem;text-align:left}
+.dfb-consent-close{display:block;min-height:44px;max-width:100%;padding:.4rem .25rem;border:0;background:transparent;color:var(--privacy-link);font:inherit;text-decoration:underline;cursor:pointer;white-space:normal}

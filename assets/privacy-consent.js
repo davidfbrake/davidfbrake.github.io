@@ -24,8 +24,9 @@ function clearCookies(){
  });
 }
 var panel=document.createElement('section');panel.className='dfb-consent';panel.id='dfb-consent-panel';panel.hidden=true;panel.setAttribute('aria-labelledby','dfb-consent-title');
-panel.innerHTML='<h2 id="dfb-consent-title" tabindex="-1">Your privacy matters</h2><p>Optional analytics help us understand website engagement. You can accept or decline without losing access to any content.</p><p data-consent-status></p><div class="dfb-consent-actions"><button type="button" data-choice="granted">Accept analytics</button><button type="button" data-choice="denied">Decline analytics</button></div><p><a href="/privacy.html">Privacy notice</a></p>';
-document.body.appendChild(panel);
+panel.innerHTML='<h2 id="dfb-consent-title" tabindex="-1">Your privacy matters</h2><p>Optional analytics help us understand website engagement. You can accept or decline without losing access to any content.</p><p data-consent-status></p><div class="dfb-consent-actions"><button type="button" data-choice="granted">Accept analytics</button><button type="button" data-choice="denied">Decline analytics</button></div><p><a href="/privacy.html">Privacy notice</a></p><button type="button" class="dfb-consent-close" data-close>Close preferences</button>';
+var footer=document.querySelector('footer');
+if(footer)footer.appendChild(panel);else document.body.appendChild(panel);
 function setVisible(visible){panel.hidden=!visible;panel.style.setProperty('display',visible?'block':'none','important');document.querySelectorAll('[data-privacy-preferences]').forEach(function(b){b.setAttribute('aria-expanded',String(visible));});}
 setVisible(false);
 var opener=null;
@@ -34,7 +35,7 @@ function updateStatus(){panel.querySelector('[data-consent-status]').textContent
 function closePanel(){setVisible(false);if(opener)opener.focus();}
 
 function show(focus){updateStatus();setVisible(true);if(focus){panel.scrollIntoView({block:'nearest',behavior:'instant'});panel.querySelector('h2').focus();}}
-document.querySelectorAll('[data-privacy-preferences]').forEach(function(b){b.hidden=false;b.setAttribute('aria-controls','dfb-consent-panel');b.addEventListener('click',function(){opener=b;show(true);});});
+document.querySelectorAll('[data-privacy-preferences]').forEach(function(b){b.hidden=false;b.setAttribute('aria-controls','dfb-consent-panel');b.addEventListener('click',function(){opener=b;if(panel.hidden)show(true);else closePanel();});});
 panel.querySelectorAll('[data-choice]').forEach(function(b){b.addEventListener('click',function(){
  var next=b.getAttribute('data-choice'), persisted=false;
  try{localStorage.setItem(key,next);persisted=localStorage.getItem(key)===next;}catch(e){}
@@ -44,7 +45,8 @@ panel.querySelectorAll('[data-choice]').forEach(function(b){b.addEventListener('
  }else{if(loaded){window.dfbAnalyticsAllowed=true;window['ga-disable-'+id]=false;window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});}else{enable();}}
  choice=next;setVisible(false);if(opener)opener.focus();else{var target=document.querySelector('main h1, main, h1');if(target){target.setAttribute('tabindex','-1');target.focus();}}
  });});
-panel.addEventListener('keydown',function(e){if(e.key==='Escape'&&choice!==null){e.preventDefault();closePanel();}});
+panel.querySelector('[data-close]').addEventListener('click',closePanel);
+panel.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();closePanel();}});
 window.addEventListener('storage',function(e){if(e.key!==key&&e.key!==null)return;if(e.newValue!=='granted'){window.dfbAnalyticsAllowed=false;window['ga-disable-'+id]=true;clearCookies();}location.reload();});
-if(choice==='granted')enable();else if(choice==='denied')clearCookies();else show(false);
+if(choice==='granted')enable();else clearCookies();
 }());
