@@ -161,3 +161,8 @@ Reduced repeated homepage copy and links while keeping the existing navigating l
 - Verified that the deployed homepage exposes descriptive case-study links and the ORCID researcher-profile link.
 
 Original reading preferences were restored. These checks establish keyboard operation and accessibility-tree states for the specified controls, not the visual reflow at 200%, a mobile or screen-reader audit, independent evaluation, or WCAG conformance. Prior outstanding checks, including the browser-history restoration observation, remain open.
+
+
+## 2026-12-31 — Final source review
+
+Inspected 13 HTML pages for viewport declarations, duplicate IDs, image alt attributes, local file references and skip links. Added a missing skip link to the digital card. Live keyboard, assistive technology and reflow testing of this change remains pending. No full WCAG conformance claim.

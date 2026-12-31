@@ -144,6 +144,7 @@ html[data-text-size="200"] .actions{grid-template-columns:1fr}
 @media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#1e171b;--surface:#2d2228;--ink:#fff4e7;--muted:#e1d2da;--maroon:#39101f;--border:#66515b;--link:#f2c97f;--outline:#f6cd85}:root:not([data-theme]) .card{box-shadow:none}:root:not([data-theme]) .primary{background:#f2c97f;color:#39101f;border-color:#f2c97f}}
 @media(forced-colors:active){.action,.theme-toggle,.text-size-control select{border:1px solid ButtonText}.hero{border-bottom:1px solid CanvasText}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid Highlight}}
 @media print{body,.card{background:#fff!important;color:#222!important}.card{box-shadow:none}.action,.status,.reading-controls,footer{display:none}.hero{background:#fff!important;color:#39101f}.location,.focus{color:#39101f}.contact-help,.summary,.share p{color:#222}a{color:#39101f!important}}
+.skip{position:absolute;z-index:10;top:.5rem;left:.5rem;padding:.6rem 1rem;background:var(--surface);color:var(--link);transform:translateY(-200%)}.skip:focus{transform:none}@media print{.skip{display:none}}
 </style>
 <meta property="og:site_name" content="David F. Brake">
 <meta name="twitter:title" content="David F. Brake | Digital Business Card">
@@ -188,7 +189,8 @@ html[data-text-size="200"] .actions{grid-template-columns:1fr}
 </script>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1">
 <article class="card" aria-labelledby="name">
 <header class="hero">
 <div class="identity">
