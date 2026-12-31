@@ -26,12 +26,19 @@ Google test result pages: [About](https://search.google.com/test/rich-results/re
 - ORCID: the existing public record resolves and contains the legacy GitHub Pages portfolio address. Updating the URL to the canonical domain requires authorized account access. No changes made.
 - Substack: public About page unavailable from the test browser (HTTP 403); verification remains pending. No settings changed.
 - Zenodo: exact ORCID identifier search returned no matches. This does not establish absence of drafts or records without the identifier. No publication or DOI is asserted; archive only explicitly approved material.
-- Google Search Console and Bing Webmaster Tools account-level verification and ranking data remain pending in this session. No new account connections, paid advertising, or tracking scripts were added.
+- Google Search Console account-level verification and search performance remain pending. No paid advertising or tracking scripts were added.
+
+## Bing Webmaster Tools — verified site and sitemap
+
+- Signed in with the owner's authorized Microsoft account and granted Bing Webmaster Tools its requested read-profile permission.
+- Added `https://davidbrake.me/` manually, using the HTML meta-tag verification method rather than changing DNS. [Commit f22b71c](https://github.com/davidfbrake/davidfbrake.github.io/commit/f22b71c6969a3e4b8cbbf67f031baeadefb34d1a) added the tag; its presence was checked on the live homepage. Bing then confirmed successful site addition.
+- Submitted [sitemap.xml](https://davidbrake.me/sitemap.xml), which lists 12 URLs in the source repository. The [Bing sitemap dashboard](https://www.bing.com/webmasters/sitemaps?siteUrl=https://davidbrake.me/) showed one known sitemap, status **Processing**, zero reported errors and warnings, and zero URLs discovered at the time of submission. These initial numbers are not a completed crawl or evidence of indexing or rank improvement.
+- Keep the verification tag in the homepage head to maintain ownership verification.
 
 ## Follow-up
 
 1. With account authorization, update the ORCID portfolio URL; review other profile links.
-2. Verify Search Console coverage and search performance. Add Bing Webmaster Tools with site ownership verification, without unnecessary account permissions.
+2. Verify Google Search Console coverage and search performance. Recheck Bing sitemap processing, discovered and indexed URLs, and search performance.
 3. Add article-specific images only if accurate, accessible, relevant, and approved; optional warnings do not invalidate the article markup.
 4. Resume targeted mobile/assistive-technology and keyboard regressions; see [accessibility evaluation log](../accessibility/ACCESSIBILITY_EVALUATION_LOG.md).
 5. Monitor actual search impressions, clicks and indexing over time. Do not infer improvement from a successful crawl or structured-data test alone.
