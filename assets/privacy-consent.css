@@ -22,3 +22,12 @@ html .dfb-consent .dfb-consent-actions button[data-choice]{background:#722f37!im
 html .dfb-consent .dfb-consent-actions button[data-choice]:hover{background:#501e29!important;color:#ffffff!important;text-decoration:underline}
 html .dfb-consent .dfb-consent-actions button[data-choice]:focus-visible{outline:3px solid var(--privacy-link);outline-offset:3px}
 @media(forced-colors:active){html .dfb-consent .dfb-consent-actions button[data-choice]{background:ButtonFace!important;color:ButtonText!important;border-color:ButtonText!important}}
+
+/* Accessible controls and narrow-screen layout. */
+.dfb-consent{overflow-wrap:anywhere;scroll-margin-block:1rem}
+.dfb-consent [data-consent-status]{font-weight:600;color:inherit}
+.dfb-consent-actions button{min-width:0;max-width:100%;touch-action:manipulation}
+.dfb-consent .dfb-consent-actions button[data-choice]:focus-visible{outline:3px solid var(--privacy-link);outline-offset:4px}
+footer > .dfb-privacy-link{max-width:100%;white-space:normal}
+@media(max-width:480px){.dfb-consent-actions{flex-direction:column}.dfb-consent .dfb-consent-actions button{flex:0 1 auto;width:100%}}
+@media(forced-colors:active){.dfb-consent .dfb-consent-actions button[data-choice]:focus-visible{outline-color:Highlight}}
