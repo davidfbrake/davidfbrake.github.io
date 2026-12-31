@@ -16,3 +16,9 @@ footer > .shell{text-align:initial}
 @media(prefers-color-scheme:dark){html:not([data-theme]) .dfb-consent{--privacy-bg:#251b22;--privacy-ink:#fff4e3;--privacy-link:#f1cd85;--privacy-border:#e4bd70}}
 @media(max-width:480px){.dfb-consent .dfb-consent-actions button{flex-basis:100%}}
 @media print{.dfb-consent,.dfb-privacy-link{display:none!important}}
+
+/* Isolate consent colors from site-wide theme and button rules. */
+html .dfb-consent .dfb-consent-actions button[data-choice]{background:#722f37!important;color:#ffffff!important;border-color:#d3ad68!important;opacity:1;filter:none;box-shadow:none}
+html .dfb-consent .dfb-consent-actions button[data-choice]:hover{background:#501e29!important;color:#ffffff!important;text-decoration:underline}
+html .dfb-consent .dfb-consent-actions button[data-choice]:focus-visible{outline:3px solid var(--privacy-link);outline-offset:3px}
+@media(forced-colors:active){html .dfb-consent .dfb-consent-actions button[data-choice]{background:ButtonFace!important;color:ButtonText!important;border-color:ButtonText!important}}
