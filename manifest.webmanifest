@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "David F. Brake | Portfolio & Research",
+  "short_name": "David Brake",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f2e2be",
+  "theme_color": "#641e36",
+  "description": "Professional portfolio, AI evaluation research and accessibility.",
+  "icons": [
+    {
+      "src": "/assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
