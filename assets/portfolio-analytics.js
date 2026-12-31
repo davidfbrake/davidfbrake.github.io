@@ -13,7 +13,7 @@
     'contact_card_download_click', 'card_qr_download_click', 'card_copy_success'
   ];
   function track(name) {
-    if (events.indexOf(name) === -1 || typeof window.gtag !== 'function') return;
+    if (window.dfbAnalyticsAllowed !== true || events.indexOf(name) === -1 || typeof window.gtag !== 'function') return;
     try { window.gtag('event', name, {send_to: 'G-LY7R8Z40HE'}); }
     catch (error) { /* Analytics must never interrupt navigation. */ }
   }
