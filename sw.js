@@ -26,6 +26,10 @@ self.addEventListener('message', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || request.mode !== 'navigate' || new URL(request.url).origin !== self.location.origin) return;
+  if (['/manage.html','/manage','/admin','/admin/'].includes(new URL(request.url).pathname) || new URL(request.url).pathname.startsWith('/admin/')) {
+    event.respondWith(fetch(request,{cache:'no-store'}).catch(()=>new Response('Management requires an internet connection.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})));
+    return;
+  }
   event.respondWith(fetch(request).catch(async () => {
     const snapshot = await caches.match(SNAPSHOT,{cacheName:CACHE});
     return snapshot || new Response('You are offline. Offline access is disabled or unavailable. Reconnect to view the portfolio.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
