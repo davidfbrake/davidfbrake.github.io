@@ -25,8 +25,10 @@ function clearCookies(){
 var panel=document.createElement('section');panel.className='dfb-consent';panel.hidden=true;panel.setAttribute('aria-labelledby','dfb-consent-title');
 panel.innerHTML='<h2 id="dfb-consent-title" tabindex="-1">Your privacy matters</h2><p>Optional analytics help us understand website engagement. You can accept or decline without losing access to any content.</p><div class="dfb-consent-actions"><button type="button" data-choice="granted">Accept analytics</button><button type="button" data-choice="denied">Decline analytics</button></div><p><a href="/privacy.html">Privacy notice</a></p>';
 document.body.appendChild(panel);
+function setVisible(visible){panel.hidden=!visible;panel.style.setProperty('display',visible?'block':'none','important');}
+setVisible(false);
 var opener=null;
-function show(focus){panel.hidden=false;if(focus)panel.querySelector('h2').focus();}
+function show(focus){setVisible(true);if(focus){panel.scrollIntoView({block:'nearest',behavior:'instant'});panel.querySelector('h2').focus();}}
 document.querySelectorAll('[data-privacy-preferences]').forEach(function(b){b.hidden=false;b.addEventListener('click',function(){opener=b;show(true);});});
 panel.querySelectorAll('[data-choice]').forEach(function(b){b.addEventListener('click',function(){
  var next=b.getAttribute('data-choice'), persisted=false;
@@ -34,8 +36,8 @@ panel.querySelectorAll('[data-choice]').forEach(function(b){b.addEventListener('
  if(next==='denied'){
  window.dfbAnalyticsAllowed=false;window['ga-disable-'+id]=true;clearCookies();
  if(loaded){if(persisted){location.reload();return;} window.gtag('consent','update',denied);}
- }else{enable();}
- choice=next;panel.hidden=true;if(opener)opener.focus();else{var target=document.querySelector('main h1, main, h1');if(target){target.setAttribute('tabindex','-1');target.focus();}}
+ }else{if(loaded){window.dfbAnalyticsAllowed=true;window['ga-disable-'+id]=false;window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});}else{enable();}}
+ choice=next;setVisible(false);if(opener)opener.focus();else{var target=document.querySelector('main h1, main, h1');if(target){target.setAttribute('tabindex','-1');target.focus();}}
  });});
 if(choice==='granted')enable();else if(choice==='denied')clearCookies();else show(false);
 }());
