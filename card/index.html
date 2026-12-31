@@ -9,6 +9,7 @@
   gtag('js', new Date());
   gtag('config', 'G-LY7R8Z40HE', {allow_google_signals: false, allow_ad_personalization_signals: false});
 </script>
+<script defer src="/assets/portfolio-analytics.js?v=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#39101f">
@@ -259,7 +260,7 @@ html[data-text-size="200"] .actions{grid-template-columns:1fr}
  if(!navigator.clipboard || !navigator.clipboard.writeText) return;
  btn.hidden=false;
  btn.addEventListener('click',async function(){
-   try{await navigator.clipboard.writeText('https://davidbrake.me/card/');status.textContent='Card link copied.';}
+   try{await navigator.clipboard.writeText('https://davidbrake.me/card/');status.textContent='Card link copied.'; if (typeof window.dfbTrackPortfolioEvent === 'function') window.dfbTrackPortfolioEvent('card_copy_success');}
    catch(e){status.textContent='Copy the card link directly from the text above.';}
  });
 }());
