@@ -166,3 +166,18 @@ Original reading preferences were restored. These checks establish keyboard oper
 ## 2026-12-31 — Final source review
 
 Inspected 13 HTML pages for viewport declarations, duplicate IDs, image alt attributes, local file references and skip links. Added a missing skip link to the digital card. Live keyboard, assistive technology and reflow testing of this change remains pending. No full WCAG conformance claim.
+
+
+## December 31, 2026 — Google PageSpeed Insights homepage audit
+
+**Scope:** https://davidbrake.me/ (homepage only). David ran Google PageSpeed Insights and supplied photographs of the mobile and desktop result screens. The AI assistant transcribed the visible results; no independent rerun was performed.
+
+| Category | Mobile | Desktop |
+| --- | ---: | ---: |
+| Performance | 99 | 100 |
+| Accessibility | 100 | 100 |
+| Best practices | 100 | 100 |
+| SEO | 100 | 100 |
+| Agentic browsing | 2/2 | 2/2 |
+
+Desktop lab metrics visible in the photograph: First Contentful Paint 0.2 s; Largest Contentful Paint 0.2 s. Mobile timing metrics were not visible and are not recorded. These are dated automated lab results, not field measurements, a full-site audit, independent security certification, or proof of WCAG 2.2 AA conformance. Manual assistive-technology testing and previously documented open issues remain outstanding. No performance changes were recommended solely to increase the mobile score from 99 to 100.
