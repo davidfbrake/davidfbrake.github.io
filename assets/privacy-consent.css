@@ -36,3 +36,12 @@ footer > .dfb-privacy-link{max-width:100%;white-space:normal}
 html .dfb-consent[hidden]{display:none!important}
 footer > .dfb-consent{margin:.75rem auto 1rem;text-align:left}
 .dfb-consent-close{display:block;min-height:44px;max-width:100%;padding:.4rem .25rem;border:0;background:transparent;color:var(--privacy-link);font:inherit;text-decoration:underline;cursor:pointer;white-space:normal}
+
+/* Use the existing portfolio palette rather than independent privacy colors. */
+html .dfb-consent{--privacy-bg:var(--paper,#f7ebd0);--privacy-ink:var(--ink,#30272a);--privacy-link:var(--maroon,#641e36);--privacy-border:var(--gold,#927027);background:var(--privacy-bg);color:var(--privacy-ink)}
+html .dfb-consent .dfb-consent-actions button[data-choice]{background:#641e36!important;color:#f2e2be!important;border-color:#927027!important}
+html .dfb-consent .dfb-consent-actions button[data-choice]:hover{background:#39101f!important;color:#f2e2be!important}
+html[data-theme="dark"] .dfb-consent{--privacy-bg:var(--paper,#28232a);--privacy-ink:var(--ink,#f4ebdf);--privacy-link:var(--maroon,#f3bcc9);--privacy-border:var(--gold,#d3ad68)}
+html[data-theme="dark"] .dfb-consent .dfb-consent-actions button[data-choice]{background:#e3c78f!important;color:#39101f!important;border-color:#d3ad68!important}
+html[data-theme="dark"] .dfb-consent .dfb-consent-actions button[data-choice]:hover{background:#f0d8a4!important;color:#39101f!important}
+@media(forced-colors:active){html .dfb-consent .dfb-consent-actions button[data-choice],html[data-theme="dark"] .dfb-consent .dfb-consent-actions button[data-choice]{background:ButtonFace!important;color:ButtonText!important;border-color:ButtonText!important}}
