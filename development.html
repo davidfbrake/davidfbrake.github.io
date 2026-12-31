@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#39101f">
-<meta name="description" content="Explore David F. Brake’s documented AI-assisted website development case study, including accessibility fixes, version control and regression checks.">
+<meta name="description" content="David F. Brake’s human-directed AI-assisted development case study documents a navigation accessibility defect, targeted correction, version control and regression testing.">
 <title>AI-Assisted Development &amp; Accessibility | David F. Brake</title>
 <link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
 <script>
@@ -80,14 +80,14 @@
 <link rel="canonical" href="https://davidbrake.me/development.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI-Assisted Development &amp; Accessibility | David F. Brake">
-<meta property="og:description" content="Explore David F. Brake’s documented AI-assisted website development case study, including accessibility fixes, version control and regression checks.">
+<meta property="og:description" content="David F. Brake’s human-directed AI-assisted development case study documents a navigation accessibility defect, targeted correction, version control and regression testing.">
 <meta property="og:url" content="https://davidbrake.me/development.html">
 <meta property="og:site_name" content="David F. Brake">
 <meta property="og:image" content="https://davidbrake.me/assets/ai-evaluation-portfolio-preview.jpg">
 <meta property="og:image:alt" content="David F. Brake, AI Evaluation Portfolio. Human-centered AI, accessibility, research integrity. A laptop, glasses, pen and research papers on a desk.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI-Assisted Development &amp; Accessibility | David F. Brake">
-<meta name="twitter:description" content="Explore David F. Brake’s documented AI-assisted website development case study, including accessibility fixes, version control and regression checks.">
+<meta name="twitter:description" content="David F. Brake’s human-directed AI-assisted development case study documents a navigation accessibility defect, targeted correction, version control and regression testing.">
 <meta name="twitter:image" content="https://davidbrake.me/assets/ai-evaluation-portfolio-preview.jpg">
 <meta name="twitter:image:alt" content="David F. Brake, AI Evaluation Portfolio. Human-centered AI, accessibility, research integrity. A laptop, glasses, pen and research papers on a desk.">
 </head>
@@ -116,7 +116,7 @@
   <section class="section shell subpage-reading" id="development-case" aria-labelledby="development-case-title">
     <h2 id="development-case-title">Case study: keep the Connect action accessible at enlarged text sizes</h2>
     <p class="status">Implemented and tested · December 28, 2026 · Human-directed, AI-assisted portfolio development</p>
-    <p>This case demonstrates requirements communication, observed behavior, a targeted correction, version control and regression verification. It is not a claim of independent software engineering expertise or complete WCAG conformance.</p>
+    <p>This case demonstrates requirements communication, observed behavior, a targeted correction, version control and regression verification. It is not a claim of independent software engineering expertise or complete WCAG conformance. The Connect control discussed here belonged to the December 28 release; the current masthead uses an Accessibility link.</p>
     <div class="case-grid">
       <article class="case"><h3>Problem observed</h3><p>David identified that the Connect button was falling onto a separate row at the website’s 200% reading-size setting, even though the final navigation row had usable space.</p><p><strong>Requirement:</strong> Keep the control within the navigation when space permits. Preserve the ability to wrap at smaller widths, rather than shrinking readable text or forcing horizontal scrolling.</p></article>
       <article class="case"><h3>Targeted correction</h3><p>The AI assistant found that Connect was a separate layout item rather than a member of the main navigation. At David’s direction, it moved the link into the navigation as the final item and adjusted responsive styling while retaining a meaningful accessible name and keyboard order.</p><p><a class="text-link" href="https://github.com/davidfbrake/davidfbrake.github.io/commit/0c502dfa0b10409e03f891a320de90195e04c44c">Inspect the HTML change</a> · <a class="text-link" href="https://github.com/davidfbrake/davidfbrake.github.io/commit/5103a91303cb406d49d51f703f490c2d0ff67ece">Inspect the CSS change</a></p></article>

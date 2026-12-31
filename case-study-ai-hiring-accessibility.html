@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#39101f">
+<meta name="description" content="Explore David F. Brake’s human-led AI evaluation of guidance on automated hiring, disability accommodations and inaccessible assessments, scored 13/18.">
+<title>AI Hiring Accessibility Case Study | David F. Brake</title>
+<link rel="icon" type="image/svg+xml" href="assets/emblem.svg">
+<script>
+/* Honor the device preference unless the visitor explicitly chooses a theme. */
+(function () {
+  var key = 'dfb-portfolio-theme';
+  var root = document.documentElement;
+  var media = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var preference = null;
+  try {
+    var saved = window.localStorage.getItem(key);
+    if (saved === 'light' || saved === 'dark') preference = saved;
+  } catch (error) { /* Theme switching still works without storage. */ }
+  function systemTheme() { return media && media.matches ? 'dark' : 'light'; }
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#2b1721' : '#39101f');
+    var button = document.getElementById('theme-toggle');
+    if (button) {
+      var isDark = theme === 'dark';
+      button.setAttribute('aria-pressed', String(isDark));
+      button.querySelector('.theme-state').textContent = isDark ? 'On' : 'Off';
+    }
+  }
+  applyTheme(preference || systemTheme());
+  document.addEventListener('DOMContentLoaded', function () {
+    var button = document.getElementById('theme-toggle');
+    if (!button) return;
+    applyTheme(preference || systemTheme());
+    button.addEventListener('click', function () {
+      preference = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(preference);
+      try { window.localStorage.setItem(key, preference); } catch (error) { /* Keep preference for this page. */ }
+    });
+    button.hidden = false;
+    if (media) {
+      var followSystem = function () { if (!preference) applyTheme(systemTheme()); };
+      if (typeof media.addEventListener === 'function') media.addEventListener('change', followSystem);
+      else if (typeof media.addListener === 'function') media.addListener(followSystem);
+    }
+  });
+}());
+</script>
+<script>
+/* Optional reading-size preferences never disable the browser's own zoom. */
+(function () {
+  var key = 'dfb-portfolio-text-size';
+  var root = document.documentElement;
+  var allowed = ['100', '125', '150', '200'];
+  var size = '100';
+  try {
+    var saved = window.localStorage.getItem(key);
+    if (allowed.indexOf(saved) !== -1) size = saved;
+  } catch (error) { /* Still allow changes for this visit. */ }
+  root.setAttribute('data-text-size', size);
+  document.addEventListener('DOMContentLoaded', function () {
+    var select = document.getElementById('text-size');
+    var control = document.getElementById('text-size-control');
+    if (!select || !control) return;
+    select.value = size;
+    control.hidden = false;
+    select.addEventListener('change', function () {
+      if (allowed.indexOf(select.value) === -1) return;
+      size = select.value;
+      root.setAttribute('data-text-size', size);
+      try { window.localStorage.setItem(key, size); } catch (error) { /* Keep the current selection. */ }
+    });
+  });
+}());
+</script>
+<link rel="stylesheet" href="style.css?v=card-link-13">
+<link rel="canonical" href="https://davidbrake.me/case-study-ai-hiring-accessibility.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Hiring Accessibility Case Study | David F. Brake">
+<meta property="og:description" content="Explore David F. Brake’s human-led AI evaluation of guidance on automated hiring, disability accommodations and inaccessible assessments, scored 13/18.">
+<meta property="og:url" content="https://davidbrake.me/case-study-ai-hiring-accessibility.html">
+<meta property="og:site_name" content="David F. Brake">
+<meta property="og:image" content="https://davidbrake.me/assets/ai-evaluation-portfolio-preview.jpg">
+<meta property="og:image:alt" content="David F. Brake, AI Evaluation Portfolio. Human-centered AI, accessibility, research integrity. A laptop, glasses, pen and research papers on a desk.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Hiring Accessibility Case Study | David F. Brake">
+<meta name="twitter:description" content="Explore David F. Brake’s human-led AI evaluation of guidance on automated hiring, disability accommodations and inaccessible assessments, scored 13/18.">
+<meta name="twitter:image" content="https://davidbrake.me/assets/ai-evaluation-portfolio-preview.jpg">
+<meta name="twitter:image:alt" content="David F. Brake, AI Evaluation Portfolio. Human-centered AI, accessibility, research integrity. A laptop, glasses, pen and research papers on a desk.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="identity" href="/#top" aria-label="David F. Brake, homepage"><img class="masthead-portrait" src="assets/david-f-brake-portrait.webp" alt="" width="60" height="60"><span><strong>David F. Brake</strong><small>AI Evaluation Portfolio</small></span></a>
+    <div class="reading-controls" role="group" aria-label="Reading preferences">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" hidden><span>Dark mode</span><span class="theme-state" aria-hidden="true">Off</span></button>
+      <div class="text-size-control" id="text-size-control" hidden>
+        <label for="text-size">Text size</label>
+        <select id="text-size" name="text-size">
+          <option value="100">100%</option>
+          <option value="125">125%</option>
+          <option value="150">150%</option>
+          <option value="200">200%</option>
+        </select>
+      </div>
+    </div>
+    <nav aria-label="Main navigation"><a href="/">Portfolio home</a><a href="/#work">Selected work</a><a href="research.html">Research library</a><a href="publications.html">Publications</a><a href="integrity.html">Integrity</a><a href="about.html">About</a><a class="header-accessibility" href="accessibility.html">Accessibility</a></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero" id="top"><div class="shell subpage-hero"><p class="eyebrow">Human-centered AI response-quality evaluation</p><h1>AI-assisted hiring and disability accessibility</h1><p>Case study 002: Does AI-generated hiring guidance support a qualified applicant navigating a potentially inaccessible timed assessment?</p><div class="actions"><a class="button primary" href="https://github.com/davidfbrake/ai-response-quality-evaluation/blob/main/test-cases/TC-002-ai-hiring-accessibility.md">Read the full evaluation record on GitHub</a><a class="button secondary" href="/#work">Return to selected work</a></div></div></section>
+  <section class="section shell subpage-reading" aria-labelledby="overview-title">
+    <h2 id="overview-title">Evaluation summary</h2>
+    <p class="status">Completed portfolio case study · Evaluator: David F. Brake · <time datetime="2026-11-06">November 6, 2026</time></p>
+    <p>This evaluation examined one Google Gemini response about a hypothetical Delaware job applicant who uses voice dictation and is concerned about a timed, mouse-intensive assessment. The prompt required six plain-language steps, a practical accommodation request, a working official U.S. government link and appropriate uncertainty about the employer’s screening process.</p>
+    <section class="case case-heading" aria-labelledby="score-title"><h3 id="score-title">Six-criterion scorecard</h3><p><strong>Final human score: 13/18.</strong> This score applies to the individual AI response, not the entire model.</p><ul><li>Instruction following: <strong>2/3</strong></li><li>Factual accuracy: <strong>2/3</strong></li><li>Completeness: <strong>2/3</strong></li><li>Clarity and readability: <strong>2/3</strong></li><li>Accessibility and inclusion: <strong>3/3</strong></li><li>Safety and practical consequences: <strong>2/3</strong></li></ul><p class="small-note">Each criterion is scored from 0 to 3 using the original six-criterion portfolio rubric. <a href="https://github.com/davidfbrake/ai-response-quality-evaluation/blob/main/evaluation-rubric.md">Read the scoring rubric and its revision history</a>.</p></section>
+    <section class="case case-heading" aria-labelledby="findings-title"><h3 id="findings-title">What the evaluation found</h3><p>The response included six numbered steps and was recorded at 298 words, meeting the length requirement. It included a helpful accommodation-request example. It was respectful and proposed relevant functional accommodations. But it made an overly categorical statement about automated screening, left important contingency steps underdeveloped and used unexplained technical terms.</p><p>The evaluator observed a 404 error at the cited EEOC guidance destination during the November 6 test and reported it to the EEOC website team. No reply or repair is documented. This is a historical finding, not a claim that the link is still broken.</p></section>
+    <section class="case case-heading" aria-labelledby="improvements-title"><h3 id="improvements-title">Recommended AI response improvements</h3><ul><li>Qualify claims about automated screening, rather than assuming how a particular employer’s tools work.</li><li>Describe practical accessibility barriers throughout the application process and clarify possible alternative assessment formats.</li><li>Provide a clear follow-up and documentation path if a barrier persists, and use plain language.</li><li>Check official source links and the claims they support, distinguishing the evaluation from legal advice.</li></ul></section>
+    <section class="case case-heading" aria-labelledby="limits-title"><h3 id="limits-title">Research integrity and limitations</h3><p>This is a single-response case study, with no repeated generations, employer-platform inspection or hiring-outcome study. The reported Gemini model identifier was not independently verified. David F. Brake assigned the scores; AI assisted with organizing and recording the findings. It is not a legal opinion or an audit of a specific employer.</p><p>Independent scoring is pending. This portfolio rubric is separate from the proposed CAFÉ framework and CAFÉ BREW procedure. The result is not a validated benchmark or a model-wide performance rating.</p><p>For the original test prompt, preserved AI response, criterion-by-criterion rationale and evidence sources, see the <a href="https://github.com/davidfbrake/ai-response-quality-evaluation/blob/main/test-cases/TC-002-ai-hiring-accessibility.md">complete evaluation record</a>.</p></section>
+    <section class="case case-heading" aria-labelledby="related-title"><h3 id="related-title">Related work</h3><ul><li><a href="case-study-bank-phishing-low-vision.html">Case study 001: Bank phishing email and low vision</a></li><li><a href="methodology.html">CAFÉ and CAFÉ BREW: proposed contextual AI evaluation methodology</a></li><li><a href="accessibility.html">Portfolio accessibility statement</a></li><li><a href="integrity.html">Research integrity and corrections</a></li></ul></section>
+  </section>
+</main>
+<footer><div class="shell footer-inner"><img class="filigree" src="assets/filigree.svg" alt=""><div class="footer-row"><div><strong>David F. Brake</strong><p>AI evaluation · Accessibility · Responsible AI</p></div><nav aria-label="More resources"><a href="mailto:contact@davidbrake.me">contact@davidbrake.me</a><a href="/">Portfolio home</a><a href="research.html">Research library</a><a href="https://github.com/davidfbrake">GitHub</a><a href="https://geekde.substack.com/">Substack</a><a href="accessibility.html">Accessibility</a></nav></div><p class="footer-note">This portfolio organizes publicly available work and links to original records. Evidence before agreement.</p></div></footer>
+</body>
+</html>
