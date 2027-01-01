@@ -1,0 +1,42 @@
+# Isolated validation trial only. No deployment, publishing or required-check activation.
+name: Phase 9 offline verification
+on:
+  push:
+    branches:
+      - phase-9-read-only-dashboard
+    paths:
+      - '.github/workflows/phase9-offline-verification.yml'
+      - 'phase9-admin-probe/**/*.mjs'
+      - 'phase9-admin-dashboard/**/*.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: phase9-offline-verification-development
+  cancel-in-progress: true
+jobs:
+  offline-tests:
+    name: Phase 9 synthetic security checks
+    if: github.repository == 'davidfbrake/davidfbrake.github.io' && github.ref == 'refs/heads/phase-9-read-only-dashboard' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact development commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+      - name: Use Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          architecture: x64
+          package-manager-cache: false
+      - name: Run non-deploying offline validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --version
+          node phase9-admin-dashboard/run-offline-checks.mjs
