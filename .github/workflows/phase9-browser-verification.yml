@@ -1,0 +1,51 @@
+# Candidate-only synthetic browser test. No live Cloudflare or public website requests.
+name: Phase 9 browser verification
+on:
+  push:
+    branches:
+      - phase-9-read-only-dashboard
+    paths:
+      - '.github/workflows/phase9-browser-verification.yml'
+      - 'phase9-admin-dashboard/browser.test.mjs'
+      - 'phase9-admin-dashboard/worker.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: phase9-browser-verification-development
+  cancel-in-progress: true
+jobs:
+  browser-tests:
+    name: Phase 9 synthetic browser checks
+    if: github.repository == 'davidfbrake/davidfbrake.github.io' && github.ref == 'refs/heads/phase-9-read-only-dashboard' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact development commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+      - name: Use Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          architecture: x64
+          package-manager-cache: false
+      - name: Install pinned Playwright and Chromium in ephemeral runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p "$RUNNER_TEMP/phase9-browser-deps"
+          npm install --prefix "$RUNNER_TEMP/phase9-browser-deps" --no-save --no-package-lock --no-audit --no-fund --ignore-scripts --registry=https://registry.npmjs.org playwright@1.66.1
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/phase9-chromium"
+          node "$RUNNER_TEMP/phase9-browser-deps/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Render and test synthetic dashboard
+        shell: bash
+        run: |
+          set -euo pipefail
+          export NODE_PATH="$RUNNER_TEMP/phase9-browser-deps/node_modules"
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/phase9-chromium"
+          node phase9-admin-dashboard/browser.test.mjs
