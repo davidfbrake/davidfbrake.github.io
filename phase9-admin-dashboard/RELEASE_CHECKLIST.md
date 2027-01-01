@@ -66,3 +66,8 @@ A standalone synthetic CSRF/replay fixture was added under content-workflow/; 45
 ## Further offline request-validation evidence — 2026-12-31
 
 A narrow, bounded UTF-8 proposal parser and synthetic preview adapter passed 60/60 new local tests, including duplicate decoded keys, malformed UTF-8/JSON, maximum size, disallowed shapes, and existing schema/escape checks. The combined seven test suites passed 266/266. No real HTTP endpoint, server-side request-body streaming, identity, CSRF state, credentials, session revocation, provider action, or publishing capability was implemented by this checkpoint. This parser does not satisfy a live acceptance gate. The previously blocked browser rendering, administrative revocation and live non-owner authorization remain outstanding; overall release decision remains HOLD. Agent Lee and actual publishing remain disabled.
+
+
+## Repository release controls — live read-only assessment, 2026-12-31
+
+GitHub repository metadata confirmed public visibility, default branch main and auto-merge disabled. The Cloud Browser's public GitHub API inspection returned no active rules for main and `protected: false` with no required checks; connector returned no combined status checks or push workflow runs for the checked baseline and candidate commit. This is limited point-in-time evidence, not a statement that all workflows are absent. The branch gate is **NOT SATISFIED**. See [REPOSITORY_RELEASE_CONTROLS.md](REPOSITORY_RELEASE_CONTROLS.md) for the proposed free-tier, single-owner, no-bypass PR/check rollout and its independent-review limitation. No rule, workflow, permission, main commit or deployment changed. Do not activate production GitHub integration or publishing. HOLD.
