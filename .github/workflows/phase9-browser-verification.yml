@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/phase9-browser-verification.yml'
       - 'phase9-admin-dashboard/browser.test.mjs'
+      - 'phase9-admin-dashboard/browser-accessibility.test.mjs'
       - 'phase9-admin-dashboard/worker.mjs'
 permissions:
   contents: read
@@ -39,7 +40,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           mkdir -p "$RUNNER_TEMP/phase9-browser-deps"
-          npm install --prefix "$RUNNER_TEMP/phase9-browser-deps" --no-save --no-package-lock --no-audit --no-fund --ignore-scripts --registry=https://registry.npmjs.org playwright@1.66.1
+          npm install --prefix "$RUNNER_TEMP/phase9-browser-deps" --no-save --no-package-lock --no-audit --no-fund --ignore-scripts --registry=https://registry.npmjs.org playwright@1.66.1 axe-core@4.14.1
           export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/phase9-chromium"
           node "$RUNNER_TEMP/phase9-browser-deps/node_modules/playwright/cli.js" install --with-deps chromium
       - name: Render and test synthetic dashboard
@@ -49,3 +50,4 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/phase9-browser-deps/node_modules"
           export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/phase9-chromium"
           node phase9-admin-dashboard/browser.test.mjs
+          node phase9-admin-dashboard/browser-accessibility.test.mjs
