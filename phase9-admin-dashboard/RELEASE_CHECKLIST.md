@@ -1,0 +1,53 @@
+# Phase 9 — consolidated release and recovery checklist
+
+**HOLD — source-only candidate, not approved for deployment or publishing.** Date 2026-12-31. Reuse the live evidence in the distinct `phase-9-private-admin-probe` branch's `phase9-admin-probe/LIVE_TEST_LOG.md`. No new owner tasks requested at this checkpoint. Ask for one consolidated, accessible signed-in session only when the owner is ready and essential checks cannot be completed independently. Do not ask for credentials, tokens, recovery codes, raw session headers, or account-wide API access.
+
+## Independent preflight completed
+
+- GitHub compare of current main vs phase-9-read-only-dashboard showed 34 commits ahead, 0 behind, and 16 added files, exclusively in phase9-admin-probe/ and phase9-admin-dashboard/ before this checkpoint. Main baseline 1d60893067522e22ef40f7041ac1485b039c8f50. Comparison against phase-9-private-admin-probe showed 16 commits ahead, 0 behind, and 12 additions, exclusively phase9-admin-dashboard/. The deployed probe source in its branch is not modified. This verifies Git branch isolation only; it does not independently prove live DNS/email/SEO/analytics settings.
+- 141/141 prior candidate component tests passed. New `release-preflight.test.mjs`: 20/20 passed, on the local source with synthetic Access context. Auth/response logic after the page constant is byte-identical to the original probe, and the only intended security-header difference is the exact hash for the static inline stylesheet. Both versions return the same denial/status/header behavior on the tested cases. This is an offline behavioral comparison, not a live rollback test.
+- The analytics and review modules are unconnected, offline-only, and cannot authorize writes, load credentials or fetch provider data. No installable private PWA, actual editor, persistence, deployment pipeline or new service added.
+
+## Gate status
+
+| Requirement | Evidence/status | Required before proceeding |
+|---|---|---|
+| Free plans | Zero Trust Free screenshot; owner-confirmed Workers Free. Provider free limits documented. | Recheck plan/billing only if changing service or adding integration; stop on charge/upgrade or unclear terms. Abuse and quota controls required before sensitive operations. |
+| Isolated private origin | Worker has its workers.dev hostname, protected all traffic; disabled previews shown previously. Public homepage loaded independently. | Confirm current Domains/Security configuration and no alternate endpoints during consolidated session; do not change public DNS or mail. |
+| Owner-only MFA | Exact-email Allow policy screenshot; owner-reported MFA and successful probe; owner-reported Allowed log. | Verify recovery method available and factor-specific log details if exposed, without copying secrets. |
+| Anonymous denial | Live independent Cloud Browser login gate observed. | Recheck after any candidate rollout. |
+| Authenticated non-owner denial | **BLOCKED** — owner has no separate controlled identity; local mock denial passed. | Leave blocked. No broad policy, new grant, invented evidence, or credentials from others. Legitimate controlled test identity needed before full security acceptance or GitHub integration. |
+| Expiry/logout | Owner-reported successful 35-minute reauth, logout and subsequent login gate. | Avoid repeating earlier tests unless configuration/version changes. Administrative revocation and recovery remain outstanding. |
+| HTTP controls | Live owner-reported path/query denial; local unauthorized and write-method denial, headers, CSP checks passed. | Verify authenticated HTTP status/method rejection and actual headers/cookie flags in a signed-in session. Never capture cookie/token values. |
+| Offline/cache | Owner screenshot showed offline reload error; local candidate sets no-store. | Check history/back behavior; do not assume already displayed page vanishes offline. No confidential data in either version. |
+| Accessibility | Static semantic structure and primary palette contrast tested; responsive browser suite written. | Browser execution and visual/keyboard/zoom/assistive-tech review still blocked by unavailable local Chromium binary; complete before rollout. |
+| Rollback/monitoring | Source-equivalence test passed; recovery runbook below prepared. | Identify exact previously deployed known-good protected probe version and authorized rollback rehearsal; no live rehearsal attempted. Confirm monitoring and public live smoke check after rollout or rollback. |
+| Future edits and PRs | Synthetic schema, preview, review fingerprint and revision-mismatch safeguards. | No real publishing approval, CSRF/replay control, repository App, branch protection, exact diff/PR validation, rollback or deployment monitoring yet. Require all security gates and specific approval. |
+| Analytics | Synthetic aggregate report plan only. | Resolve policy interpretation, property-only read authorization, quota/cost checks, real report verification; no private tracking. |
+| Agent Lee | Disabled. | Remain disabled until explicitly approved in a separate project stage. |
+
+Do not treat local simulations, old screenshot settings, or plans as new live acceptance. No requirement is waived.
+
+## Single future owner session (only with owner agreement)
+
+1. Start at existing signed-in Cloudflare dashboard; don't reopen onboarding or repeat already documented checks. Review the single probe's Domains, Security policy and Deployments; record only safe observations (preview disabled, All traffic, exact Allow policy, current known-good version identified). Verify free plans/recovery, no raw log/session data.
+2. If owner agrees, use a currently authenticated probe tab and its dedicated Access application only: Revoke existing tokens. Return to probe after provider propagation; record whether access requires a new session/MFA. Do not revoke other applications or delete users/devices, and do not disable MFA. Inspect expected headers and cookie flags with authenticated browser tools without collecting token values. Verify attempted inert POST/PUT/PATCH/DELETE cannot perform any action and returns expected denial; no other host, actual data, or real write.
+3. Note history/back behavior, preview/alternate-route settings and recent Allowed event. If the owner has no controlled second identity, explicitly retain BLOCKED for authenticated non-owner test. Recovery credentials stay exclusively with owner. If cloud authenticated control is unavailable, do not force more individual manual actions; consolidate into the same future session or pause that gate.
+4. Record outcomes, remaining blockers and go/no-go decision. **This is not authorization to deploy.** Candidate visual testing, live gate review and explicit owner release authorization are separate prerequisites. No connected account credentials or paid resources.
+
+## Controlled rollout and emergency rollback — future only
+
+- No rollout until required evidence and owner approval. Preserve the original probe branch and known-good source. Verify the exact previous production version in the single Worker Deployments pane, and that it is available for rollback; code retained in GitHub is a recovery reference, not proof of provider-side current version identity.
+- If approved, change only the isolated Worker code to the reviewed single-file read-only dashboard candidate. No binding changes, routes on davidbrake.me, DNS, email, redirects, Pages, branch merges, GitHub App, extra services, analytics integration or previews. Keep All traffic protection, allowlist, MFA, existing runtime settings and preview disablement. Never create a public preview to test.
+- Verify anonymous gate, actual owner MFA/dashboard, unauthorized routes/methods, headers, logout, and public site. Stop on any unexpected behavior, accidental exposure, charge, or configuration drift. Record outcomes without credentials.
+- If rollback necessary and authorized, Cloudflare dashboard Workers & Pages → exact probe Worker → Deployments → three-dot menu of the verified previous known-good protected probe version → Rollback. Review target before confirming; select no other service. The provider creates a deployment with that version at all traffic; propagation may take time. Verify Access protection, routes, environment settings and preview disablement separately, because a code/version rollback is not proof that those settings are restored. No new production bindings are used in this candidate.
+- If an actual security issue demands isolation, keep Access protection in place and disable only this Worker's route and previews under its Domains settings as explicitly authorized; do not disable Access, touch public DNS or delete account/domain/Worker as a shortcut. Verify the public GitHub Pages site still opens. Re-enable the isolated endpoint only after incident review and owner approval.
+- If prior Worker version is no longer retained, an authorized recovery deployment can use the immutable known-good probe source after checking configuration and current security requirements. Never restore an unprotected initial Hello World version. Do not use rollback to grant additional access.
+- If future publishing changes exist, code rollback is separate from website content rollback: use an explicitly reviewed revert PR of the exact published change, required checks, deployment verification and owner approval. No force-push, direct main edits or automatic publishing.
+
+Provider docs checked on 2026-12-31:
+- https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/
+- https://developers.cloudflare.com/changelog/post/2026-05-14-domains-tab/
+- https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/
+
+**Current release decision: HOLD.** No live rollback performed, no credentials created, no owner involvement requested now.
