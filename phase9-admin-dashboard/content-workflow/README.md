@@ -24,3 +24,11 @@ A proposal identifies one known public page by an allowlisted logical ID, the co
 6. Agent Lee, direct publishing, secrets, persistent storage, external analytics and all paid services remain disabled. This module is not imported by the Worker or linked from the dashboard.
 
 The candidate dashboard remains unchanged; this is development-only source on the unmerged branch.
+
+## Offline review-integrity simulation
+
+`review.mjs` builds a deterministic SHA-256 fingerprint over the ordered validated proposal, mapped page path, section, claimed blob SHA and before/after text. A synthetic snapshot must match the target, revision and original text. A matching synthetic acknowledgement is rechecked against a fresh synthetic snapshot; any changed target, revision or text invalidates it. All results, including successful matches, explicitly disable publishing, GitHub integration and authorization. A fingerprint is not authentication, an approval credential, proof of a real repository revision, or evidence of a user's consent. Do not store fingerprints or content from real private drafts in the public repository.
+
+The module imports no provider SDK, has no network or write operation, and is not imported by the dashboard. `node --test review.test.mjs` passed 25/25 synthetic tests; combined dashboard, proposal and review unit suites passed 96/96. Browser and other live tests remain pending.
+
+Before real PR creation, implement trusted revision retrieval, exact structured section mapping, full patch/diff review, a server-side one-time approval bound to the authenticated owner, request/resource IDs and current commit, CSRF protection, expiry and durable replay prevention, explicit PR submission, branch protection and rollback. The offline simulation cannot enforce real identity or replay prevention, does not create a patch, and must never be used as an authorization function.
