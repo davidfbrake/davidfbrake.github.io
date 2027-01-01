@@ -32,3 +32,5 @@ The current candidate is source only; the public website and existing production
 An isolated, undeployed content proposal validator and inert before/after preview are in `content-workflow/`. The synthetic suite passed 35/35 tests. Nothing is connected to the Worker, private drafts, real repository content, or publishing. See `content-workflow/README.md` for limitations and gates.
 
 The offline review-integrity simulation is now also in `content-workflow/`: 25/25 new checks passed. Combined local component tests: 96/96. Matching acknowledgements have no publishing or authorization capability; see the workflow README for remaining live gates.
+
+The isolated aggregate Google Analytics report design is in `analytics/`. It builds bounded synthetic report plans and validates/labels fictional results, with no OAuth, property ID, network, tracking, persistence or live data. 45/45 component checks passed; combined local tests: 141/141. See the analytics README for authorization, cost and security gates. No deployment.
