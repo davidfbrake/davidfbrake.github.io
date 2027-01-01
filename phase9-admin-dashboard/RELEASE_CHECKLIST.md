@@ -71,3 +71,8 @@ A narrow, bounded UTF-8 proposal parser and synthetic preview adapter passed 60/
 ## Repository release controls — live read-only assessment, 2026-12-31
 
 GitHub repository metadata confirmed public visibility, default branch main and auto-merge disabled. The Cloud Browser's public GitHub API inspection returned no active rules for main and `protected: false` with no required checks; connector returned no combined status checks or push workflow runs for the checked baseline and candidate commit. This is limited point-in-time evidence, not a statement that all workflows are absent. The branch gate is **NOT SATISFIED**. See [REPOSITORY_RELEASE_CONTROLS.md](REPOSITORY_RELEASE_CONTROLS.md) for the proposed free-tier, single-owner, no-bypass PR/check rollout and its independent-review limitation. No rule, workflow, permission, main commit or deployment changed. Do not activate production GitHub integration or publishing. HOLD.
+
+
+## Offline CI entry-point preparation — 2026-12-31
+
+Added `run-offline-checks.mjs` in the isolated development branch. The one-command run passed **299/299** across eight suites (266 candidate/preflight tests plus the original 33 probe tests). Verified all 15 local input Git blob hashes against the candidate branch. Three intentional temporary negative fixtures proved the runner exits nonzero for missing, skipped/incomplete, and failed suites. This is a local CI-ready command, not a GitHub-hosted status check, not an enforcement boundary, and not live acceptance. The local browser suite remains outside this command; outstanding live authorization, revocation, distributed controls and branch protection remain blocked. No workflow, protection rule, new permission, paid service, direct publishing, or deployment activated. HOLD.
