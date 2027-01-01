@@ -9,6 +9,7 @@ on:
       - 'phase9-admin-dashboard/browser.test.mjs'
       - 'phase9-admin-dashboard/browser-accessibility.test.mjs'
       - 'phase9-admin-dashboard/worker.mjs'
+      - 'phase9-admin-dashboard/installable/*.mjs'
 permissions:
   contents: read
 concurrency:
@@ -51,3 +52,4 @@ jobs:
           export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/phase9-chromium"
           node phase9-admin-dashboard/browser.test.mjs
           node phase9-admin-dashboard/browser-accessibility.test.mjs
+          node phase9-admin-dashboard/installable/browser.test.mjs
