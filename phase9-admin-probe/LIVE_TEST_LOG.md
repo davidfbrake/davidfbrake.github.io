@@ -15,6 +15,7 @@ Date: 2026-12-31 (America/New_York). Read-only probe only. Evidence is deliberat
 | Valid owner authorization | PASS (owner-reported) | Owner reported “Authorization passed” after navigating directly to the root without tracking/query parameters. This is user-reported live evidence, not independently observed authenticated browser evidence. |
 | Public homepage smoke test | PASS (observed) | Public HTTPS homepage loaded at the expected origin with its professional portfolio title; no Access sign-in redirect. |
 | Unauthorized route | PASS (owner-reported, local tests also passed) | After being instructed to visit the exact protected origin's /security-test path, owner reported “Not found.” This is a live user-reported response, not an independently captured HTTP status. |
+| Access logout endpoint | PASS (owner-reported confirmation) | Owner visited the protected origin's /cdn-cgi/access/logout and reported successful logout. Subsequent access rejection and token revocation are not yet confirmed. |
 | Arbitrary query | Pending live confirmation; locally tested | Previous Not found response was not tied to a verified exact query. |
 | Public hosting/DNS/email/SEO/analytics | No project-side changes made | The separate preparation branch remains unmerged. No existing website files, DNS records, mail records, SEO or analytics settings were intentionally changed in guided configuration; independent Cloud Browser navigation after owner authorization displayed the public homepage at its existing HTTPS origin with the expected page title, without an Access login redirect. This is a narrow public-homepage availability check; DNS, mail, SEO, and analytics behavior remain unverified. |
 
@@ -22,7 +23,7 @@ Date: 2026-12-31 (America/New_York). Read-only probe only. Evidence is deliberat
 
 - The owner reported completing a real second-factor prompt; independently verify a fresh owner login in Access authentication logs and confirm enrolled recovery method(s). No OTP, password, QR, cookie, JWT, API key or recovery code should be supplied or logged.
 - Authenticated non-owner denial using a controlled separate identity, with no additional permissions. Do not use Everyone or a broad rule to test. If a second controlled identity is unavailable, record as blocked rather than passed.
-- Verify 30-minute expiry, logout and revocation; confirm Access cookie attributes and security headers on the **authenticated** probe; check that surrounding browser UI does not cache sensitive material. The probe has no sensitive payload.
+- Verify 30-minute expiry, post-logout access denial and revocation; confirm Access cookie attributes and security headers on the **authenticated** probe; check that surrounding browser UI does not cache sensitive material. The probe has no sensitive payload.
 - Test authorized write-method rejection and path/query handling; test offline/back behavior and confirm alternate routes are absent. Check logs and rate limits/abuse safeguards, strict free-plan limits, rollback, account recovery, and public-site regression.
 - No GitHub App integration, tokens, draft storage, direct publishing, or Agent Lee. Follow ADMIN_SECURITY.md for additional pre-write gates, including CSRF, structured validation, least privilege, explicit review/PR approval, branch protection, and monitoring.
 
