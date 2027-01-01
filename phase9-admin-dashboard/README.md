@@ -30,3 +30,5 @@ The current candidate is source only; the public website and existing production
 ## Additional development checkpoint
 
 An isolated, undeployed content proposal validator and inert before/after preview are in `content-workflow/`. The synthetic suite passed 35/35 tests. Nothing is connected to the Worker, private drafts, real repository content, or publishing. See `content-workflow/README.md` for limitations and gates.
+
+The offline review-integrity simulation is now also in `content-workflow/`: 25/25 new checks passed. Combined local component tests: 96/96. Matching acknowledgements have no publishing or authorization capability; see the workflow README for remaining live gates.
