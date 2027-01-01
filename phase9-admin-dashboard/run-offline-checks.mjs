@@ -17,6 +17,7 @@ const suites = Object.freeze([
   ['phase9-admin-dashboard/content-workflow/csrf-simulation.test.mjs', 45],
   ['phase9-admin-dashboard/content-workflow/strict-proposal-json.test.mjs', 60],
   ['phase9-admin-dashboard/content-workflow/abuse-control.test.mjs', 42],
+  ['phase9-admin-dashboard/installable/worker.test.mjs', 87],
   ['phase9-admin-dashboard/analytics/report.test.mjs', 45],
   ['phase9-admin-dashboard/release-preflight.test.mjs', 20],
 ]);
@@ -28,6 +29,8 @@ const sourceFiles = [
   'phase9-admin-dashboard/content-workflow/csrf-simulation.mjs',
   'phase9-admin-dashboard/content-workflow/strict-proposal-json.mjs',
   'phase9-admin-dashboard/content-workflow/abuse-control.mjs',
+  'phase9-admin-dashboard/installable/worker.mjs',
+  'phase9-admin-dashboard/installable/icons.mjs',
   'phase9-admin-dashboard/analytics/report.mjs',
   ...suites.map(([path]) => path),
 ];
