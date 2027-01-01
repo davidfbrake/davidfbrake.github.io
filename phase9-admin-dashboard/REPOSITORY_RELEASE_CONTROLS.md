@@ -29,3 +29,18 @@
 - https://docs.github.com/en/actions/concepts/billing-and-usage
 
 This is an assessment and plan only. No GitHub setting, check, workflow or deployment has been activated.
+
+
+## Offline CI command prepared — 2026-12-31
+
+In the isolated candidate branch, run from a checkout containing both Phase 9 source directories with Node 24:
+
+```sh
+node phase9-admin-dashboard/run-offline-checks.mjs
+```
+
+This dependency-free entry point explicitly requires the 15 source/test files and eight test suites, checks syntax, runs each named suite with TAP summaries, rejects unexpected counts, missing files, nonzero exits, timeouts, skipped/cancelled/todo tests and incomplete summaries, and prints the release HOLD even after success. It strips provider credentials and NODE_OPTIONS from subprocess environments by allowing only a narrow ordinary OS process-environment set. This is not a sandbox or tamper-proof check; CI still needs a trusted workflow revision, read-only permissions, no secrets, no deployment and code review. Browser test is deliberately not included because Chromium is unavailable; live security acceptance is deliberately not represented as a CI test.
+
+At this checkpoint all 15 local input source/test Git object hashes exactly matched the candidate branch, and the one-command run passed **299/299**: 266 candidate and release-preflight checks plus the original 33 probe checks. Three temporary synthetic negative runs (missing suite, skipped/incomplete suite, and failed suite) exited nonzero as intended. No original source or test was changed during the negative runs.
+
+The command is an unactivated entry point, not a registered GitHub Actions status check. Before configuring required checks, establish an independently reviewed public-site PR workflow and verify the actual check in provider UI. Do not require this particular Phase 9 check on ordinary website PRs before its dependencies have been approved and integrated. No GitHub workflow file was installed, no pipeline or billing service started, no branch rule changed, and no live action occurred.
