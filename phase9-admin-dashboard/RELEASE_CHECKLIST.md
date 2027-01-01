@@ -51,3 +51,8 @@ Provider docs checked on 2026-12-31:
 - https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/
 
 **Current release decision: HOLD.** No live rollback performed, no credentials created, no owner involvement requested now.
+
+
+## Further owner-approved revocation attempt — 2026-12-31
+
+Owner specifically approved revoking only the private probe application's active sessions to test forced reauthentication. Cloud Browser reached the Cloudflare account sign-in screen after approved human verification, but the sign-in form returned a verification error. One recovery reload did not resolve the sign-in verification error; the selected sign-in method could not advance to an authenticated dashboard. No configuration change or session revocation was performed. Directory review did not identify an appropriate dedicated connector with the required revocation capability; no new connector or permissions granted. Administrative revocation remains **NOT TESTED / BLOCKED** by dashboard access, separate from previous successful owner-reported logout and expiry tests. Overall release decision remains HOLD. No credentials, verification codes or token values recorded.
