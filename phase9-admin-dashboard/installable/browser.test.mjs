@@ -58,10 +58,15 @@ try {
   simulateOutage=true;
   await assert.rejects(page.reload(),/ERR_INTERNET_DISCONNECTED|net::ERR/);
   simulateOutage=false;
+  // The browser may still be committing its internal offline error page.
+  // Close that tab and use a fresh tab in the same cookie-cleared context.
+  await page.close();
   // Clearing the fake session and re-requesting all resources must deny them.
   await context.clearCookies();
+  const deniedPage=await context.newPage();
+  deniedPage.on('pageerror',e=>errors.push(e.message));
   for(const path of ['/', '/app.webmanifest','/app-icon-192.png','/app-icon-512.png']){
-    const r=await page.goto(origin+path);assert.equal(r.status(),403);
+    const r=await deniedPage.goto(origin+path);assert.equal(r.status(),403);
     assert.equal(await r.text(),'Access denied.');
     assert.ok(observed.some(x=>x.path===path&&x.status===403&&!x.verified));
   }
