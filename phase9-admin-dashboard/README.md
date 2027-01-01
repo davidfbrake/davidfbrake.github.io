@@ -34,3 +34,5 @@ An isolated, undeployed content proposal validator and inert before/after previe
 The offline review-integrity simulation is now also in `content-workflow/`: 25/25 new checks passed. Combined local component tests: 96/96. Matching acknowledgements have no publishing or authorization capability; see the workflow README for remaining live gates.
 
 The isolated aggregate Google Analytics report design is in `analytics/`. It builds bounded synthetic report plans and validates/labels fictional results, with no OAuth, property ID, network, tracking, persistence or live data. 45/45 component checks passed; combined local tests: 141/141. See the analytics README for authorization, cost and security gates. No deployment.
+
+The source-only controlled release preflight and consolidated owner/rollback checklist are now in `release-preflight.test.mjs` and `RELEASE_CHECKLIST.md`. 20/20 probe-equivalence checks passed; combined local tests: 161/161. GitHub comparison before this checkpoint confirmed additions only inside Phase 9 folders. Live rollback, responsive browser testing and outstanding authentication/authorization gates remain unverified. Release decision: HOLD.
