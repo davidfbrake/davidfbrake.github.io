@@ -51,3 +51,64 @@ for (const [name, ctx, options, expected] of cases) {
     else assert.doesNotMatch(body, /Owner authorization passed/);
   });
 }
+
+// Additional offline checks: simulated requests only; no real session tokens,
+// Cloudflare requests, storage, credentials or GitHub API calls.
+const crossSiteHeaders = {
+  Origin: 'https://untrusted.example.test',
+  'Sec-Fetch-Site': 'cross-site',
+  'Content-Type': 'application/json',
+};
+for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) {
+  test(`cross-site authenticated ${method} is read-only rejected`, async () => {
+    const req = new Request(url, { method, headers: crossSiteHeaders, body: '{"action":"publish"}' });
+    const res = await worker.fetch(req, env, identity());
+    assert.equal(res.status, 405);
+    assert.equal(res.headers.get('allow'), 'GET, HEAD');
+    assert.equal(res.headers.get('access-control-allow-origin'), null);
+    assert.equal(await res.text(), 'Method not allowed.');
+  });
+}
+test('cross-origin preflight does not allow writes', async () => {
+  const res = await run(identity(), { method: 'OPTIONS', headers: {
+    Origin: crossSiteHeaders.Origin, 'Access-Control-Request-Method': 'POST',
+  } });
+  assert.equal(res.status, 405);
+  assert.equal(res.headers.get('access-control-allow-origin'), null);
+  assert.equal(res.headers.get('access-control-allow-methods'), null);
+});
+test('forged cookie, identity headers and query cannot establish identity', async () => {
+  const res = await run({}, { url: url + '?identity=owner%40example.test', headers: {
+    Cookie: 'CF_Authorization=synthetic-invalid-token',
+    'CF-Access-Authenticated-User-Email': env.OWNER_EMAIL,
+    'Cf-Access-Jwt-Assertion': 'synthetic-invalid-token',
+  } });
+  assert.equal(res.status, 403);
+  assert.equal(await res.text(), 'Access denied.');
+});
+test('non-owner context cannot be overridden by owner headers', async () => {
+  const res = await run(identity('other@example.test'), { headers: {
+    'CF-Access-Authenticated-User-Email': env.OWNER_EMAIL,
+  } });
+  assert.equal(res.status, 403);
+  assert.equal(await res.text(), 'Access denied.');
+});
+test('root and denial responses carry complete probe security headers', async () => {
+  for (const res of [await run(), await run({}), await run(identity(), { url: url + 'no-such-route' })]) {
+    assert.equal(res.headers.get('cache-control'), 'no-store, private, max-age=0');
+    assert.equal(res.headers.get('strict-transport-security'), 'max-age=31536000');
+    assert.equal(res.headers.get('x-frame-options'), 'DENY');
+    assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow, noarchive');
+    assert.equal(res.headers.get('cross-origin-resource-policy'), 'same-origin');
+    assert.equal(res.headers.get('content-security-policy'), "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'");
+  }
+});
+test('probe HTML is static and has no script, resource, form or storage integration', async () => {
+  const res = await run();
+  const html = await res.text();
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('content-type'), 'text/html; charset=utf-8');
+  assert.doesNotMatch(html, /<(script|iframe|form|object|embed|link|img|video|audio)\b/i);
+  assert.doesNotMatch(html, /localStorage|sessionStorage|serviceWorker|indexedDB|api\.github\.com/i);
+  assert.match(html, /Publishing, GitHub integration, private drafts and Agent Lee are disabled/);
+});
