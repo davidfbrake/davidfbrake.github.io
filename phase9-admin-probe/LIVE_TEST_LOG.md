@@ -4,7 +4,7 @@ Date: 2026-12-31 (America/New_York). Read-only probe only. Evidence is deliberat
 
 | Check | Result | Evidence |
 |---|---|---|
-| Local simulated authorization and security-header tests | PASS (local only) | 24/24 Node tests; syntax check passed; see worker.test.mjs. |
+| Local simulated authorization and security-header tests | PASS (local only) | 33/33 Node tests; syntax check passed; see worker.test.mjs. Original 24 plus 9 new checks for cross-site writes, preflight, forged identity and headers, and static page content. All use simulated context; no deployed changes. |
 | Zero Trust plan | Confirmed Free | Owner activated the $0 plan; account overview screenshot displayed Zero Trust Free. Checkout terms permit charges beyond free allowances; no guaranteed spending cap established. |
 | Worker service | Created | Owner's dashboard screenshot shows isolated Worker with a workers.dev origin and no extra service bindings; no custom public domain was configured in the guided steps. Owner subsequently confirmed the Workers plans screen displays Free; no independently captured account plan evidence. |
 | Workers plan | Confirmed Free (owner-reported) | Owner checked the Workers plans screen and confirmed Free. Cloudflare documentation lists a 100,000 requests/day limit and 10 ms CPU per invocation on Free (https://developers.cloudflare.com/workers/platform/limits/). No paid products or upgrades enabled by this project. |
@@ -31,5 +31,9 @@ Date: 2026-12-31 (America/New_York). Read-only probe only. Evidence is deliberat
 - Verify administrative revocation; confirm Access cookie attributes and security headers on the **authenticated** probe; check that surrounding browser UI does not cache sensitive material. The probe has no sensitive payload.
 - Test authorized write-method rejection; test browser history/back behavior and confirm alternate routes are absent. Check rate limits/abuse and remaining billing safeguards, rollback, account recovery, and public-site regression.
 - No GitHub App integration, tokens, draft storage, direct publishing, or Agent Lee. Follow ADMIN_SECURITY.md for additional pre-write gates, including CSRF, structured validation, least privilege, explicit review/PR approval, branch protection, and monitoring.
+
+## Consolidated checkpoint
+
+Owner reported excessive manual involvement after cloud dashboard authentication was unsuccessful. Pause further individual owner tasks; consolidate any unavoidable authenticated checks into a single later session, only when convenient. Continue independent code validation and non-authenticated verification. No new access grants, credential creation, live deployment, or direct publishing. Reuse already documented evidence and avoid repeating passed checks. Do not waive the blocked non-owner test.
 
 Status: initial edge, owner authorization and owner-reported MFA challenge milestone achieved; Phase 9 security acceptance remains incomplete. Do not merge or activate writes.
