@@ -26,3 +26,7 @@ Browser test: `node browser.test.mjs` is prepared for local Playwright with Chro
 - Any actual GitHub integration requires all required preceding security checks to pass and specific owner authorization. No direct publishing or Agent Lee.
 
 The current candidate is source only; the public website and existing production probe remain untouched.
+
+## Additional development checkpoint
+
+An isolated, undeployed content proposal validator and inert before/after preview are in `content-workflow/`. The synthetic suite passed 35/35 tests. Nothing is connected to the Worker, private drafts, real repository content, or publishing. See `content-workflow/README.md` for limitations and gates.
